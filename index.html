@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgorithmCats - Изучай алгоритмы с котиками!</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">🐱</div>
+                    <span class="logo-text">Algorithm<span class="logo-accent">Cats</span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#features" class="nav-link">Преимущества</a></li>
+                    <li><a href="#lessons" class="nav-link">Уроки</a></li>
+                    <li><a href="#start" class="nav-link nav-cta">Начать обучение</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Изучай алгоритмы
+                        <span class="gradient-text">с пушистыми</span>
+                        наставниками
+                    </h1>
+                    <p class="hero-description">
+                        52 увлекательных урока, которые превратят сложные алгоритмы в веселые приключения. 
+                        Наши котики-программисты помогут разобраться в основах компьютерной науки.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="startLearning()">
+                            <span>Начать учиться бесплатно</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToFeatures()">
+                            <span>Узнать больше</span>
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">52</div>
+                            <div class="stat-label">урока</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">интерактивных заданий</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">веселья</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="card-header">
+                            <div class="card-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="code-preview">
+                                <div class="code-line">
+                                    <span class="code-keyword">function</span>
+                                    <span class="code-function">findCatFood</span>
+                                    <span class="code-punctuation">(</span>
+                                    <span class="code-parameter">bowls</span>
+                                    <span class="code-punctuation">)</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-indent">  </span>
+                                    <span class="code-keyword">for</span>
+                                    <span class="code-punctuation">(</span>
+                                    <span class="code-keyword">let</span>
+                                    <span class="code-variable">i</span>
+                                    <span class="code-operator">=</span>
+                                    <span class="code-number">0</span>
+                                    <span class="code-punctuation">;</span>
+                                    <span class="code-variable">i</span>
+                                    <span class="code-operator"><</span>
+                                    <span class="code-variable">bowls</span>
+                                    <span class="code-punctuation">.</span>
+                                    <span class="code-property">length</span>
+                                    <span class="code-punctuation">;</span>
+                                    <span class="code-variable">i</span>
+                                    <span class="code-operator">++</span>
+                                    <span class="code-punctuation">)</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-indent">    </span>
+                                    <span class="code-keyword">if</span>
+                                    <span class="code-punctuation">(</span>
+                                    <span class="code-variable">bowls</span>
+                                    <span class="code-punctuation">[</span>
+                                    <span class="code-variable">i</span>
+                                    <span class="code-punctuation">]</span>
+                                    <span class="code-operator">===</span>
+                                    <span class="code-string">"🐟"</span>
+                                    <span class="code-punctuation">)</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-indent">      </span>
+                                    <span class="code-keyword">return</span>
+                                    <span class="code-variable">i</span>
+                                    <span class="code-punctuation">;</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-indent">  </span>
+                                    <span class="code-punctuation">}</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-punctuation">}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-elements">
+                        <div class="floating-element element-1">🐱</div>
+                        <div class="floating-element element-2">💻</div>
+                        <div class="floating-element element-3">🚀</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Мы превратили сложные темы в увлекательные приключения</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">🎮</div>
+                    </div>
+                    <h3>Игровой подход</h3>
+                    <p>Каждый урок - это мини-игра с механиками, которые помогают понять алгоритмы на практике</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">🐱</div>
+                    </div>
+                    <h3>Котики-наставники</h3>
+                    <p>Наши пушистые герои объясняют сложные концепции простым и понятным языком</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">📈</div>
+                    </div>
+                    <h3>Постепенное усложнение</h3>
+                    <p>От простых алгоритмов к сложным - программа построена с учетом возможностей восприятия</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">🏆</div>
+                    </div>
+                    <h3>Система достижений</h3>
+                    <p>Награды и бейджи мотивируют проходить уроки и закреплять знания</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">🔍</div>
+                    </div>
+                    <h3>Интерактивные примеры</h3>
+                    <p>Визуализация работы алгоритмов помогает понять их принцип работы</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-wrapper">🌙</div>
+                    </div>
+                    <h3>Бережное зрение</h3>
+                    <p>Темная тема и качественная типографика делают обучение комфортным</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lessons" class="lessons">
+        <div class="container">
+            <div class="section-header">
+                <h2>Начни свое путешествие</h2>
+                <p>Первые уроки, которые откроют мир алгоритмов</p>
+            </div>
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="goToLesson(1)">
+                    <div class="lesson-number">01</div>
+                    <div class="lesson-content">
+                        <h3>Основы алгоритмов</h3>
+                        <p>Big O нотация, линейный поиск, обход массива</p>
+                        <ul class="lesson-topics">
+                            <li>📊 Сложность алгоритмов</li>
+                            <li>🔍 Поиск элементов</li>
+                            <li>🔄 Работа с массивами</li>
+                        </ul>
+                    </div>
+                    <div class="lesson-footer">
+                        <span class="difficulty easy">Для начинающих</span>
+                        <div class="lesson-arrow">→</div>
+                    </div>
+                </div>
+                
+                <div class="lesson-card upcoming">
+                    <div class="lesson-number">02</div>
+                    <div class="lesson-content">
+                        <h3>Структуры данных</h3>
+                        <p>Массивы, объекты, множества</p>
+                        <ul class="lesson-topics">
+                            <li>📦 Организация данных</li>
+                            <li>🔗 Связи между элементами</li>
+                            <li>⚡ Быстрый доступ</li>
+                        </ul>
+                    </div>
+                    <div class="lesson-footer">
+                        <span class="difficulty easy">Для начинающих</span>
+                        <div class="lesson-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="lesson-card upcoming">
+                    <div class="lesson-number">03</div>
+                    <div class="lesson-content">
+                        <h3>Алгоритмы сортировки</h3>
+                        <p>Пузырьковая, выбором, вставками</p>
+                        <ul class="lesson-topics">
+                            <li>🔄 Упорядочивание данных</li>
+                            <li>⚡ Эффективность методов</li>
+                            <li>🎯 Выбор алгоритма</li>
+                        </ul>
+                    </div>
+                    <div class="lesson-footer">
+                        <span class="difficulty medium">Продолжающий</span>
+                        <div class="lesson-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-cta">
+                <button class="btn btn-large" onclick="startLearning()">
+                    <span>Посмотреть все 52 урока</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

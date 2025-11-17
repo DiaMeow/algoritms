@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Урок 1: Скорость алгоритмов - AlgorithmCats</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/lesson1.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <div class="logo">
+            <div class="logo-icon">🐱</div>
+            <span class="logo-text"
+              >Algorithm<span class="logo-accent">Cats</span></span
+            >
+          </div>
+          <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link">Главная</a></li>
+            <li>
+              <a href="#big-o" class="nav-link" onclick="showSection('big-o')"
+                >Big O</a
+              >
+            </li>
+            <li>
+              <a
+                href="#linear-search"
+                class="nav-link"
+                onclick="showSection('linear-search')"
+                >Линейный поиск</a
+              >
+            </li>
+            <li>
+              <a
+                href="#array-traversal"
+                class="nav-link"
+                onclick="showSection('array-traversal')"
+                >Массивы</a
+              >
+            </li>
+          </ul>
+          <div class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section id="big-o" class="lesson-section active">
+      <div class="container">
+        <div class="lesson-hero">
+          <img class="hero-cat" src="../images/BigO.png" alt="🐱" />
+          <p class="lesson-subtitle">
+            Big O - узнаем, как компьютеры измеряют скорость!
+          </p>
+        </div>
+
+        <div class="intro-card">
+          <div class="intro-content">
+            <h3>🎯 Что такое Big O?</h3>
+            <br />
+            <p>
+              Big O - это специальный язык, на котором программисты говорят о
+              скорости алгоритмов. Представь, что это как измерять, сколько
+              времени нужно, чтобы найти плюшевого мишку в твоей комнате!
+            </p>
+
+            <div class="analogy-example">
+              <div class="analogy-item">
+                <div class="analogy-icon">🧸</div>
+                <div class="analogy-text">Маленькая комната = быстро найти</div>
+              </div>
+              <div class="analogy-item">
+                <div class="analogy-icon">🏰</div>
+                <div class="analogy-text">Большой замок = дольше искать</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <div class="speed-badge fast">O(1)</div>
+            <h2>⚡ Мгновенная скорость - O(1)</h2>
+          </div>
+
+          <div class="concept-explanation">
+            <div class="explanation-visual">
+              <div class="magic-box">
+                <div class="box-lid"></div>
+                <div class="box-content">
+                  <div class="treasure">💍</div>
+                </div>
+                <div class="sparkles">✨✨✨</div>
+              </div>
+              <div class="visual-text">Всегда знаем где искать!</div>
+            </div>
+
+            <div class="explanation-text">
+              <h4>Как это работает?</h4>
+              <p>
+                Представь, что у тесть есть волшебная коробка, и ты ЗНАЕШЬ, что
+                твоё любимое колечко всегда лежит именно в ней.
+              </p>
+
+              <div class="real-example">
+                <div class="example-card">
+                  <div class="example-icon">📱</div>
+                  <div class="example-text">
+                    <strong>Пример из жизни:</strong><br />
+                    Ты всегда кладешь телефон на тумбочку. Чтобы найти его, ты
+                    просто идешь к тумбочке!
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-demo">
+                <h5>👨‍💻 Посмотри на код:</h5>
+                <div class="simple-code">
+                  <div class="code-line">
+                    <span class="code-keyword">function</span>
+                    <span class="code-function">getFirstToy</span>(toys) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent">return</span> toys[0];
+                  </div>
+                  <div class="code-line">}</div>
+                </div>
+                <p class="code-explanation">
+                  Этот код всегда берет ПЕРВУЮ игрушку. Неважно, сколько всего
+                  игрушек - он работает одинаково быстро! 🚀
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-game">
+            <h3>🎮 Попробуй сам!</h3>
+            <div class="game-container">
+              <div class="game-instructions">
+                <p>Найди мячик! Он всегда в средней коробке 🎯</p>
+              </div>
+              <div class="boxes-game">
+                <div class="game-box" onclick="checkBox(0)">📦</div>
+                <div class="game-box" onclick="checkBox(1)">📦</div>
+                <div class="game-box correct-box" onclick="checkBox(2)">📦</div>
+                <div class="game-box" onclick="checkBox(3)">📦</div>
+                <div class="game-box" onclick="checkBox(4)">📦</div>
+              </div>
+              <div class="game-feedback" id="o1-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <div class="speed-badge medium">O(n)</div>
+            <h2>🚶‍♂️ Поиск по порядку - O(n)</h2>
+          </div>
+
+          <div class="concept-explanation">
+            <div class="explanation-visual">
+              <div class="search-animation">
+                <div class="search-cat">🐱</div>
+                <div class="search-path">
+                  <div class="path-point">📗</div>
+                  <div class="path-point">📗</div>
+                  <div class="path-point">📗</div>
+                  <div class="path-point found">📗</div>
+                  <div class="path-point">📗</div>
+                </div>
+              </div>
+              <div class="visual-text">Проверяем каждую книгу по очереди</div>
+            </div>
+
+            <div class="explanation-text">
+              <h4>Как это работает?</h4>
+              <p>
+                Теперь представь, что ты ищешь конкретную книгу в библиотеке. Ты
+                должен проверить каждую по порядку, пока не найдешь нужную
+                книгу.
+              </p>
+
+              <div class="real-example">
+                <div class="example-card">
+                  <div class="example-icon">🔑</div>
+                  <div class="example-text">
+                    <strong>Пример из жизни:</strong><br />
+                    Ты потерял ключи в квартире. Придется проверить каждую
+                    комнату: спальню, кухню, гостиную...
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-demo">
+                <h5>👨‍💻 Посмотри на код:</h5>
+                <div class="simple-code">
+                  <div class="code-line">
+                    <span class="code-keyword">function</span>
+                    <span class="code-function">findBook</span>(books) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent"> for </span> (let i = 0; i <
+                    books.length; i++) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent2">if</span> (books[i] === "my
+                    book") {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent3">return</span> i;
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent2">}</span>
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent">}</span>
+                  </div>
+                  <div class="code-line">}</div>
+                </div>
+                <p class="code-explanation">
+                  Этот код проверяет КАЖДУЮ книгу по очереди. Чем больше книг -
+                  тем дольше поиск!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-game">
+            <h3>🎮 Поиграем в прятки!</h3>
+            <div class="game-container">
+              <div class="game-instructions">
+                <p>Котенок спрятался в одной из коробок. Найди его! 🐱</p>
+                <button class="btn btn-small" onclick="startLinearSearch()">
+                  Начать поиск
+                </button>
+              </div>
+              <div class="boxes-game" id="linear-game">
+                <div class="game-box">📦</div>
+                <div class="game-box">📦</div>
+                <div class="game-box">📦</div>
+                <div class="game-box">📦</div>
+                <div class="game-box">📦</div>
+              </div>
+              <div class="search-stats">
+                <div>Проверено коробок: <span id="checkedCount">0</span></div>
+                <div>Время поиска: <span id="searchTime">0</span> сек</div>
+              </div>
+              <div class="game-feedback" id="on-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <div class="speed-badge slow">O(n²)</div>
+            <h2>🐢 Медленный перебор - O(n²)</h2>
+          </div>
+
+          <div class="concept-explanation">
+            <div class="explanation-visual">
+              <div class="grid-animation">
+                <div class="grid-row">
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                </div>
+                <div class="grid-row">
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                </div>
+                <div class="grid-row">
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                  <div class="grid-cell">📦</div>
+                </div>
+              </div>
+              <div class="visual-text">Проверяем каждую коробку с каждой!</div>
+            </div>
+
+            <div class="explanation-text">
+              <h4>Как это работает?</h4>
+              <p>
+                Представь, что ты хочешь, чтобы все твои игрушки познакомились
+                друг с другом. Тебе нужно представить каждую игрушку каждой
+                другой игрушке!
+              </p>
+
+              <div class="real-example">
+                <div class="example-card">
+                  <div class="example-icon">👥</div>
+                  <div class="example-text">
+                    <strong>Пример из жизни:</strong><br />
+                    На дне рождения каждый гость должен пожать руку каждому
+                    другому гостю. Для 5 гостей - 20 рукопожатий!
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-demo">
+                <h5>👨‍💻 Посмотри на код:</h5>
+                <div class="simple-code">
+                  <div class="code-line">
+                    <span class="code-keyword">function</span>
+                    <span class="code-function">introduceToys</span>(toys) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent">for</span> (let i = 0; i <
+                    toys.length; i++) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent2">for</span> (let j = 0; j <
+                    toys.length; j++) {
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent3">console.log</span>(`${toys[i]}
+                    знакомится с ${toys[j]}`);
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent2">}</span>
+                  </div>
+                  <div class="code-line">
+                    <span class="code-indent">}</span>
+                  </div>
+                  <div class="code-line">}</div>
+                </div>
+                <p class="code-explanation">
+                  Два цикла! Для 3 игрушек - 9 знакомств, для 10 игрушек - 100
+                  знакомств! 🐌
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-game">
+            <h3>🎮 Игра в знакомства</h3>
+            <div class="game-container">
+              <div class="game-instructions">
+                <p>Помоги котятам познакомиться друг с другом! 😺</p>
+                <button class="btn btn-small" onclick="startIntroductionGame()">
+                  Начать знакомства
+                </button>
+              </div>
+              <div class="cats-party" id="cats-party">
+                <div class="party-cat">😺</div>
+                <div class="party-cat">😸</div>
+                <div class="party-cat">😹</div>
+              </div>
+              <div class="introductions-log" id="introductions-log"></div>
+              <div class="game-feedback" id="on2-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-section">
+          <h2>📊 Сравним скорости</h2>
+          <div class="speed-comparison">
+            <div class="speed-item">
+              <div class="speed-icon">⚡</div>
+              <div class="speed-title">O(1)</div>
+              <div class="speed-description">Мгновенно</div>
+              <div class="speed-bar fast-bar"></div>
+            </div>
+            <div class="speed-item">
+              <div class="speed-icon">🚶‍♂️</div>
+              <div class="speed-title">O(n)</div>
+              <div class="speed-description">Пропорционально</div>
+              <div class="speed-bar medium-bar"></div>
+            </div>
+            <div class="speed-item">
+              <div class="speed-icon">🐢</div>
+              <div class="speed-title">O(n²)</div>
+              <div class="speed-description">Очень медленно</div>
+              <div class="speed-bar slow-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section">
+          <h2>🎓 Проверь себя!</h2>
+          <div class="quiz-card">
+            <div class="quiz-question">
+              <h4>
+                Вопрос 1: Ты знаешь, что ключи всегда в правом кармане. Какая
+                это сложность?
+              </h4>
+              <div class="quiz-options">
+                <button
+                  class="quiz-option"
+                  data-answer="o1"
+                  onclick="checkQuiz(1, 'o1')"
+                >
+                  O(1) - Мгновенно
+                </button>
+                <button
+                  class="quiz-option"
+                  data-answer="on"
+                  onclick="checkQuiz(1, 'on')"
+                >
+                  O(n) - Нужно искать
+                </button>
+              </div>
+            </div>
+
+            <div class="quiz-question">
+              <h4>
+                Вопрос 2: Ты ищешь конкретную книгу в библиотеке, проверяя
+                каждую полку. Какая сложность?
+              </h4>
+              <div class="quiz-options">
+                <button
+                  class="quiz-option"
+                  data-answer="o1"
+                  onclick="checkQuiz(2, 'o1')"
+                >
+                  O(1) - Знаю где она
+                </button>
+                <button
+                  class="quiz-option"
+                  data-answer="on"
+                  onclick="checkQuiz(2, 'on')"
+                >
+                  O(n) - Проверяю по порядку
+                </button>
+              </div>
+            </div>
+
+            <div class="quiz-question">
+              <h4>
+                Вопрос 3: Каждый ученик в классе должен поздороваться с каждым
+                другим учеником. Какая сложность?
+              </h4>
+              <div class="quiz-options">
+                <button
+                  class="quiz-option"
+                  data-answer="on"
+                  onclick="checkQuiz(3, 'on')"
+                >
+                  O(n) - По цепочке
+                </button>
+                <button
+                  class="quiz-option"
+                  data-answer="on2"
+                  onclick="checkQuiz(3, 'on2')"
+                >
+                  O(n²) - Каждый с каждым
+                </button>
+              </div>
+            </div>
+
+            <div class="quiz-result" id="quiz-result"></div>
+          </div>
+        </div>
+
+        <div class="lesson-navigation">
+          <button
+            class="btn btn-secondary"
+            onclick="location.href='../index.html'"
+          >
+            ← На главную
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="showSection('linear-search')"
+          >
+            Следующая тема: Linear Search →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="linear-search" class="lesson-section">
+      <div class="container">
+        <div class="lesson-hero">
+          <img class="hero-cat" src="../images/les1_2.png" alt="🐱🔍" />
+          <p class="lesson-subtitle">
+            Линейный поиск - учимся искать как настоящие коты-сыщики!
+          </p>
+        </div>
+
+        <div class="intro-card">
+          <div class="intro-content">
+            <h3>🎯 Что такое линейный поиск?</h3>
+            <br />
+            <p>
+              Линейный поиск - это когда мы проверяем каждый элемент по порядку,
+              пока не найдем то, что ищем. Как если бы котенок искал мышку,
+              заглядывая под каждый диван и в каждый уголок!
+            </p>
+
+            <div class="analogy-example">
+              <div class="analogy-item">
+                <div class="analogy-icon">🔍</div>
+                <div class="analogy-text">Проверяем по порядку</div>
+              </div>
+              <div class="analogy-item">
+                <div class="analogy-icon">🐭</div>
+                <div class="analogy-text">Ищем пока не найдем</div>
+              </div>
+              <div class="analogy-item">
+                <div class="analogy-icon">📦</div>
+                <div class="analogy-text">Заглядываем в каждую коробку</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <div class="speed-badge medium">O(n)</div>
+            <h2>🔍 Как работает линейный поиск?</h2>
+          </div>
+
+          <div class="concept-explanation">
+            <div class="explanation-visual">
+              <div class="detective-cat-animation">
+                <div class="detective-cat">🐱</div>
+                <div class="search-boxes">
+                  <div class="search-box">📦</div>
+                  <div class="search-box">📦</div>
+                  <div class="search-box found">🐭</div>
+                  <div class="search-box">📦</div>
+                  <div class="search-box">📦</div>
+                </div>
+              </div>
+              <div class="visual-text">Кот-сыщик проверяет каждую коробку!</div>
+            </div>
+
+            <div class="explanation-text">
+              <h4>Шаг за шагом:</h4>
+              <ol class="steps-list">
+                <li>Начинаем с первой коробки</li>
+                <li>Смотрим, есть ли там то, что ищем</li>
+                <li>Если нет - переходим к следующей</li>
+                <li>Повторяем, пока не найдем!</li>
+              </ol>
+
+              <div class="real-example">
+                <div class="example-card">
+                  <div class="example-icon">📚</div>
+                  <div class="example-text">
+                    <strong>Пример из жизни:</strong><br />
+                    Ты ищешь конкретную книгу на полке. Ты просматриваешь
+                    корешки книг одну за другой, пока не найдешь нужную!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <h2>👨‍💻 Код линейного поиска</h2>
+          </div>
+
+          <div class="code-demo">
+            <div class="simple-code">
+              <div class="code-line">
+                <span class="code-keyword">function</span>
+                <span class="code-function">linearSearch</span>(items, target) {
+              </div>
+              <div class="code-line">
+                <span class="code-indent code-keyword">for</span> (let i = 0; i
+                < items.length; i++) {
+              </div>
+              <div class="code-line">
+                <span class="code-indent2 code-keyword">if</span> (items[i] ===
+                target) {
+              </div>
+              <div class="code-line">
+                <span class="code-indent3 code-comment"
+                  >// Нашли! Возвращаем позицию</span
+                >
+              </div>
+              <div class="code-line">
+                <span class="code-indent3 code-keyword">return</span> i;
+              </div>
+              <div class="code-line">
+                <span class="code-indent2">}</span>
+              </div>
+              <div class="code-line">
+                <span class="code-indent">}</span>
+              </div>
+              <div class="code-line">
+                <span class="code-indent code-comment">// Не нашли</span>
+              </div>
+              <div class="code-line">
+                <span class="code-indent code-keyword">return</span> -1;
+              </div>
+              <div class="code-line">}</div>
+            </div>
+            <p class="code-explanation">
+              Этот код проверяет КАЖДЫЙ элемент массива. Если находит нужный -
+              возвращает его позицию. Если нет - возвращает -1.
+            </p>
+          </div>
+        </div>
+
+        <div class="practice-game">
+          <h3>🎮 Игра: Найди мышку!</h3>
+          <div class="game-container">
+            <div class="game-instructions">
+              <p>
+                Помоги котенку найти мышку! Она спряталась в одной из коробок 🐭
+              </p>
+              <button class="btn btn-primary" onclick="startMouseSearch()">
+                Начать поиск мышки!
+              </button>
+            </div>
+
+            <div class="search-controls">
+              <label>Сколько коробок? </label>
+              <select id="boxCount" onchange="createSearchBoxes()">
+                <option value="5">5 коробок</option>
+                <option value="8">8 коробок</option>
+                <option value="12">12 коробок</option>
+              </select>
+            </div>
+
+            <div class="boxes-game" id="mouse-search-game">
+            </div>
+
+            <div class="search-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="search-progress"></div>
+              </div>
+              <div class="progress-text">
+                Проверено: <span id="checked-boxes">0</span> из
+                <span id="total-boxes">0</span>
+              </div>
+            </div>
+
+            <div class="search-stats">
+              <div>🔍 Проверено коробок: <span id="search-count">0</span></div>
+              <div>⏱️ Время поиска: <span id="search-time">0</span> сек</div>
+              <div>🎯 Результат: <span id="search-result">-</span></div>
+            </div>
+
+            <div class="game-feedback" id="search-feedback">
+              Нажми "Начать поиск" чтобы помочь котенку найти мышку!
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-section">
+          <div class="concept-header">
+            <h2>💡 Когда использовать линейный поиск?</h2>
+          </div>
+
+          <div class="usage-cases">
+            <div class="usage-case good">
+              <div class="usage-icon">✅</div>
+              <div class="usage-text">
+                <strong>Хорошо для:</strong><br />
+                • Небольших списков<br />
+                • Неотсортированных данных<br />
+                • Когда нужна простота
+              </div>
+            </div>
+            <div class="usage-case bad">
+              <div class="usage-icon">❌</div>
+              <div class="usage-text">
+                <strong>Не очень для:</strong><br />
+                • Очень больших списков<br />
+                • Частых поисков<br />
+                • Отсортированных данных
+              </div>
+            </div>
+          </div>
+        </div>
+
+<div class="homework-section">
+  <div class="container">
+    <div class="homework-card">
+      <h2>📚 Домашнее задание</h2>
+      <p class="homework-description">
+        Теперь попробуй применить знания на практике! Реши эти задачи на LeetCode - 
+        они идеально подходят для закрепления темы линейного поиска.
+      </p>
+
+      <div class="homework-tasks">
+        <div class="task-card">
+          <div class="task-header">
+            <div class="task-difficulty easy">Легкая</div>
+            <div class="task-number">#1480</div>
+          </div>
+          <h3 class="task-title">Running Sum of 1d Array</h3>
+          <p class="task-description">
+            Найди текущую сумму массива. Каждый элемент результата = сумма всех предыдущих элементов.
+          </p>
+          <div class="task-example">
+            <strong>Пример:</strong> [1,2,3,4] → [1,3,6,10]
+          </div>
+          <a href="https://leetcode.com/problems/running-sum-of-1d-array/" 
+             target="_blank" 
+             class="btn btn-task">
+            🚀 Решить задачу
+          </a>
+          <div class="task-hint">
+            <strong>Подсказка:</strong> Используй один цикл и переменную для хранения текущей суммы
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="task-header">
+            <div class="task-difficulty easy">Легкая</div>
+            <div class="task-number">#485</div>
+          </div>
+          <h3 class="task-title">Max Consecutive Ones</h3>
+          <p class="task-description">
+            Найди максимальное количество подряд идущих единиц в бинарном массиве.
+          </p>
+          <div class="task-example">
+            <strong>Пример:</strong> [1,1,0,1,1,1] → 3
+          </div>
+          <a href="https://leetcode.com/problems/max-consecutive-ones/" 
+             target="_blank" 
+             class="btn btn-task">
+            🚀 Решить задачу
+          </a>
+          <div class="task-hint">
+            <strong>Подсказка:</strong> Проходи по массиву и считай текущую последовательность единиц
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="task-header">
+            <div class="task-difficulty easy">Легкая</div>
+            <div class="task-number">#1295</div>
+          </div>
+          <h3 class="task-title">Find Numbers with Even Number of Digits</h3>
+          <p class="task-description">
+            Найди сколько чисел в массиве имеют четное количество цифр.
+          </p>
+          <div class="task-example">
+            <strong>Пример:</strong> [12,345,2,6,7896] → 2
+          </div>
+          <a href="https://leetcode.com/problems/find-numbers-with-even-number-of-digits/" 
+             target="_blank" 
+             class="btn btn-task">
+            🚀 Решить задачу
+          </a>
+          <div class="task-hint">
+            <strong>Подсказка:</strong> Для каждого числа определи количество цифр и проверь на четность
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        <div class="lesson-navigation">
+          <button class="btn btn-secondary" onclick="showSection('big-o')">
+            ← Big O Нотация
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="showSection('array-traversal')"
+          >
+            Следующая тема: Обход массивов →
+          </button>
+        </div>
+      </div>
+    </section>
+
+<section id="array-traversal" class="lesson-section">
+  <div class="container">
+    <div class="lesson-hero">
+      <img class="hero-cat" src="../images/les1_3.png" alt="🐱🎪" />
+      <p class="lesson-subtitle">
+        Обход массивов - учимся работать с целыми группами данных как цирковые коты!
+      </p>
+    </div>
+
+    <div class="intro-card">
+      <div class="intro-content">
+        <h3>🎯 Что такое обход массива?</h3>
+        <br />
+        <p>
+          Обход массива - это когда мы проходим по ВСЕМ элементам массива по порядку 
+          и делаем с ними что-то полезное. Как если бы кот-дрессировщик проверял 
+          каждого котика в цирковой труппе!
+        </p>
+
+        <div class="analogy-example">
+          <div class="analogy-item">
+            <div class="analogy-icon">🎪</div>
+            <div class="analogy-text">Проверяем каждого котика</div>
+          </div>
+          <div class="analogy-item">
+            <div class="analogy-icon">🍗</div>
+            <div class="analogy-text">Даем всем вкусняшку</div>
+          </div>
+          <div class="analogy-item">
+            <div class="analogy-icon">📝</div>
+            <div class="analogy-text">Составляем список</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <div class="concept-header">
+        <div class="speed-badge medium">O(n)</div>
+        <h2>🎪 Основная идея обхода</h2>
+      </div>
+
+      <div class="concept-explanation">
+        <div class="explanation-visual">
+          <div class="circus-animation">
+            <div class="circus-ring">🎪</div>
+            <div class="performing-cats">
+              <div class="performing-cat">🐱</div>
+              <div class="performing-cat">😸</div>
+              <div class="performing-cat">😹</div>
+              <div class="performing-cat">😺</div>
+            </div>
+          </div>
+          <div class="visual-text">Каждый кот выполняет свой трюк!</div>
+        </div>
+
+        <div class="explanation-text">
+          <h4>Что мы можем делать с элементами?</h4>
+          <ul class="steps-list">
+            <li>💫 Преобразовать (умножить, изменить)</li>
+            <li>🔍 Найти что-то конкретное</li>
+            <li>📊 Посчитать сумму или среднее</li>
+            <li>🎭 Выполнить действие для каждого</li>
+          </ul>
+
+          <div class="real-example">
+            <div class="example-card">
+              <div class="example-icon">🏫</div>
+              <div class="example-text">
+                <strong>Пример из жизни:</strong><br />
+                Учитель проверяет домашние задания у всех учеников в классе. 
+                Он подходит к каждой парте и проверяет работу каждого ученика!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <div class="concept-header">
+        <h2>🛠️ Разные способы обхода</h2>
+      </div>
+
+      <div class="methods-comparison">
+        <div class="method-card">
+          <div class="method-header">
+            <div class="method-icon">🔢</div>
+            <h3>Цикл for</h3>
+          </div>
+          <div class="method-code">
+            <div class="simple-code">
+              <div class="code-line"><span class="code-keyword">for</span> (let i = 0; i < cats.length; i++) {</div>
+              <div class="code-line"><span class="code-indent">feedCat(cats[i]);</span></div>
+              <div class="code-line">}</div>
+            </div>
+          </div>
+          <div class="method-description">
+            Классический способ. Знаем точное количество шагов!
+          </div>
+        </div>
+
+        <div class="method-card">
+          <div class="method-header">
+            <div class="method-icon">🔄</div>
+            <h3>forEach</h3>
+          </div>
+          <div class="method-code">
+            <div class="simple-code">
+              <div class="code-line">cats.forEach(cat => {</div>
+              <div class="code-line"><span class="code-indent">petCat(cat);</span></div>
+              <div class="code-line">});</div>
+            </div>
+          </div>
+          <div class="method-description">
+            Более современный. Просто говорим "сделай это для каждого"
+          </div>
+        </div>
+
+        <div class="method-card">
+          <div class="method-header">
+            <div class="method-icon">⏱️</div>
+            <h3>Цикл while</h3>
+          </div>
+          <div class="method-code">
+            <div class="simple-code">
+              <div class="code-line"><span class="code-keyword">let</span> i = 0;</div>
+              <div class="code-line"><span class="code-keyword">while</span> (i < cats.length) {</div>
+              <div class="code-line"><span class="code-indent">playWithCat(cats[i]);</span></div>
+              <div class="code-line"><span class="code-indent">i++;</span></div>
+              <div class="code-line">}</div>
+            </div>
+          </div>
+          <div class="method-description">
+            Пока есть коты - играем! Не знаем точное количество заранее.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-section">
+      <div class="concept-header">
+        <h2>💻 Реальные примеры кода</h2>
+      </div>
+
+      <div class="code-examples">
+        <div class="code-example">
+          <h4>🍗 Посчитаем сколько всего вкусняшек нужно котикам</h4>
+          <div class="simple-code">
+            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">countTotalTreats</span>(cats) {</div>
+            <div class="code-line"><span class="code-indent code-keyword">let</span> total = 0;</div>
+            <div class="code-line"><span class="code-indent code-keyword">for</span> (let i = 0; i < cats.length; i++) {</div>
+            <div class="code-line"><span class="code-indent2">total += cats[i].treats;</span></div>
+            <div class="code-line"><span class="code-indent">}</div>
+            <div class="code-line"><span class="code-indent code-keyword">return</span> total;</div>
+            <div class="code-line">}</div>
+          </div>
+          <p class="code-explanation">
+            Проходим по всем котикам и суммируем их вкусняшки! 🍗
+          </p>
+        </div>
+
+        <div class="code-example">
+          <h4>🔍 Найдем самого пушистого котика</h4>
+          <div class="simple-code">
+            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">findFluffiestCat</span>(cats) {</div>
+            <div class="code-line"><span class="code-indent code-keyword">let</span> fluffiest = cats[0];</div>
+            <div class="code-line"><span class="code-indent code-keyword">for</span> (let i = 1; i < cats.length; i++) {</div>
+            <div class="code-line"><span class="code-indent2 code-keyword">if</span> (cats[i].fluffiness > fluffiest.fluffiness) {</div>
+            <div class="code-line"><span class="code-indent3">fluffiest = cats[i];</span></div>
+            <div class="code-line"><span class="code-indent2">}</div>
+            <div class="code-line"><span class="code-indent">}</div>
+            <div class="code-line"><span class="code-indent code-keyword">return</span> fluffiest;</div>
+            <div class="code-line">}</div>
+          </div>
+          <p class="code-explanation">
+            Сравниваем пушистость каждого котика и находим самого пушистого! 🐾
+          </p>
+        </div>
+
+        <div class="code-example">
+          <h4>🌟 Сделаем всех котиков счастливыми</h4>
+          <div class="simple-code">
+            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">makeCatsHappy</span>(cats) {</div>
+            <div class="code-line"><span class="code-indent code-keyword">return</span> cats.map(cat => ({</div>
+            <div class="code-line"><span class="code-indent2">...cat,</span></div>
+            <div class="code-line"><span class="code-indent2">mood: 'happy',</span></div>
+            <div class="code-line"><span class="code-indent2">purr: true</span></div>
+            <div class="code-line"><span class="code-indent">}));</div>
+            <div class="code-line">}</div>
+          </div>
+          <p class="code-explanation">
+            Создаем новый массив, где у всех котиков отличное настроение! 😊
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-game">
+      <h3>🎮 Игра: Цирк котиков!</h3>
+      <div class="game-container">
+        <div class="game-instructions">
+          <p>Помоги дрессировщику подготовить котиков к выступлению! 🎪</p>
+          <button class="btn btn-primary" onclick="startCircusGame()">
+            Начать тренировку!
+          </button>
+        </div>
+
+        <div class="circus-area" id="circus-area">
+          <div class="circus-stage">
+            <div class="stage-label">Арена цирка</div>
+            <div class="cats-line" id="cats-line">
+            </div>
+          </div>
+        </div>
+
+        <div class="training-controls">
+          <div class="control-group">
+            <label>Действие для котиков:</label>
+            <select id="cat-action" onchange="updateAction()">
+              <option value="feed">🍗 Накормить</option>
+              <option value="pet">🐾 Погладить</option>
+              <option value="play">🎮 Поиграть</option>
+              <option value="train">🎪 Обучить трюку</option>
+            </select>
+          </div>
+          
+          <div class="control-group">
+            <label>Способ обхода:</label>
+            <select id="traversal-method" onchange="updateMethod()">
+              <option value="for">Цикл for</option>
+              <option value="forEach">forEach</option>
+              <option value="while">Цикл while</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="execution-area">
+          <button class="btn btn-secondary" onclick="executeTraversal()">
+            Выполнить обход!
+          </button>
+          <div class="execution-log" id="execution-log">
+          </div>
+        </div>
+
+        <div class="game-stats">
+          <div class="stat-item">
+            <div class="stat-label">Обработано котиков:</div>
+            <div class="stat-value" id="processed-cats">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Время выполнения:</div>
+            <div class="stat-value" id="execution-time">0с</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Счастливые котики:</div>
+            <div class="stat-value" id="happy-cats">0</div>
+          </div>
+        </div>
+
+        <div class="game-feedback" id="circus-feedback">
+          Выбери действие и способ обхода, затем нажми "Выполнить обход"!
+        </div>
+      </div>
+    </div>
+
+    <div class="homework-section">
+      <div class="container">
+        <div class="homework-card">
+          <h2>📚 Домашнее задание: Обход массивов</h2>
+          <p class="homework-description">
+            Попрактикуйся в обходе массивов с этими задачами! Они помогут закрепить тему.
+          </p>
+
+          <div class="homework-tasks">
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-difficulty easy">Легкая</div>
+                <div class="task-number">#977</div>
+              </div>
+              <h3 class="task-title">Squares of a Sorted Array</h3>
+              <p class="task-description">
+                Возведи каждый элемент массива в квадрат и верни отсортированный результат.
+              </p>
+              <div class="task-example">
+                <strong>Пример:</strong> [-4,-1,0,3,10] → [0,1,9,16,100]
+              </div>
+              <a href="https://leetcode.com/problems/squares-of-a-sorted-array/" 
+                 target="_blank" 
+                 class="btn btn-task">
+                🚀 Решить задачу
+              </a>
+              <div class="task-hint">
+                <strong>Подсказка:</strong> Сначала возведи все в квадрат, потом отсортируй
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-difficulty easy">Легкая</div>
+                <div class="task-number">#1089</div>
+              </div>
+              <h3 class="task-title">Duplicate Zeros</h3>
+              <p class="task-description">
+                Продублируй все нули в массиве, сдвигая остальные элементы.
+              </p>
+              <div class="task-example">
+                <strong>Пример:</strong> [1,0,2,3] → [1,0,0,2]
+              </div>
+              <a href="https://leetcode.com/problems/duplicate-zeros/" 
+                 target="_blank" 
+                 class="btn btn-task">
+                🚀 Решить задачу
+              </a>
+              <div class="task-hint">
+                <strong>Подсказка:</strong> Проходи по массиву и вставляй нули когда встречаешь их
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-difficulty easy">Легкая</div>
+                <div class="task-number">#88</div>
+              </div>
+              <h3 class="task-title">Merge Sorted Array</h3>
+              <p class="task-description">
+                Объедини два отсортированных массива в один отсортированный массив.
+              </p>
+              <div class="task-example">
+                <strong>Пример:</strong> [1,2,3] + [2,5,6] → [1,2,2,3,5,6]
+              </div>
+              <a href="https://leetcode.com/problems/merge-sorted-array/" 
+                 target="_blank" 
+                 class="btn btn-task">
+                🚀 Решить задачу
+              </a>
+              <div class="task-hint">
+                <strong>Подсказка:</strong> Используй два указателя для обхода обоих массивов
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-navigation">
+      <button class="btn btn-secondary" onclick="showSection('linear-search')">
+        ← Линейный поиск
+      </button>
+      <button class="btn btn-primary" onclick="location.href='../index.html'">
+        Завершить урок 🎉
+      </button>
+    </div>
+  </div>
+</section>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/lesson1/bigO.js"></script>
+    <script src="../scripts/lesson1/linearSearch.js"></script>
+    <script src="../scripts/lesson1/navigation.js"></script>
+    <script src="../scripts/lesson1/arrayTraversal.js"></script>
+  </body>
+</html>
