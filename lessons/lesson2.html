@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Урок 2: Вставка в массивы - AlgorithmCats</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/lesson2.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">🐱</div>
+                    <span class="logo-text">Algorithm<span class="logo-accent">Cats</span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Главная</a></li>
+                    <li><a href="#insertion" class="nav-link" onclick="showSection('insertion')">Вставка</a></li>
+                    <li><a href="#deletion" class="nav-link" onclick="showSection('deletion')">Удаление</a></li>
+                    <li><a href="#copying" class="nav-link" onclick="showSection('copying')">Копирование</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="insertion" class="lesson-section active">
+        <div class="container">
+            <div class="lesson-hero">
+                <img class="hero-cat" src="../images/les2_1.png" alt="🐱📥" />
+                <p class="lesson-subtitle">
+                    Вставка в массивы - учимся добавлять элементы как коты, находящие новые уютные места!
+                </p>
+            </div>
+
+            <div class="intro-card">
+                <div class="intro-content">
+                    <h3>🎯 Что такое вставка в массив?</h3>
+                    <br />
+                    <p>
+                        Вставка в массив - это когда мы добавляем новый элемент в определенную позицию. 
+                        Представь, что это как найти новое уютное место для еще одного котика в уже занятой коробке!
+                    </p>
+
+                    <div class="analogy-example">
+                        <div class="analogy-item">
+                            <div class="analogy-icon">📦</div>
+                            <div class="analogy-text">Коробка с котиками</div>
+                        </div>
+                        <div class="analogy-item">
+                            <div class="analogy-icon">➕</div>
+                            <div class="analogy-text">Добавляем нового</div>
+                        </div>
+                        <div class="analogy-item">
+                            <div class="analogy-icon">🐱</div>
+                            <div class="analogy-text">Все немного подвинулись</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <div class="speed-badge medium">O(n)</div>
+                    <h2>📥 Основные способы вставки</h2>
+                </div>
+
+                <div class="methods-comparison">
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">🔚</div>
+                            <h3>В конец</h3>
+                        </div>
+                        <div class="method-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">let</span> cats = ['🐱', '😸'];</div>
+                                <div class="code-line">cats.push('😺');</div>
+                                <div class="code-line"><span class="code-comment">// ['🐱', '😸', '😺']</span></div>
+                            </div>
+                        </div>
+                        <div class="method-description">
+                            Быстро! Просто добавляем в конец
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">🔛</div>
+                            <h3>В начало</h3>
+                        </div>
+                        <div class="method-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">let</span> cats = ['😸', '😺'];</div>
+                                <div class="code-line">cats.unshift('🐱');</div>
+                                <div class="code-line"><span class="code-comment">// ['🐱', '😸', '😺']</span></div>
+                            </div>
+                        </div>
+                        <div class="method-description">
+                            Медленнее! Все элементы сдвигаются
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">🎯</div>
+                            <h3>В середину</h3>
+                        </div>
+                        <div class="method-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">let</span> cats = ['🐱', '😺'];</div>
+                                <div class="code-line">cats.splice(1, 0, '😸');</div>
+                                <div class="code-line"><span class="code-comment">// ['🐱', '😸', '😺']</span></div>
+                            </div>
+                        </div>
+                        <div class="method-description">
+                            Самый медленный! Сдвигаем много элементов
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <h2>🔍 Как работает вставка в середину?</h2>
+                </div>
+
+                <div class="concept-explanation">
+                    <div class="explanation-visual">
+                        <div class="insertion-animation">
+                            <div class="array-before">
+                                <div class="array-element">🐱</div>
+                                <div class="array-element">😸</div>
+                                <div class="array-element">😺</div>
+                            </div>
+                            <div class="insertion-arrow">👇 + 😻</div>
+                            <div class="array-after">
+                                <div class="array-element">🐱</div>
+                                <div class="array-element new-element">😻</div>
+                                <div class="array-element">😸</div>
+                                <div class="array-element">😺</div>
+                            </div>
+                        </div>
+                        <div class="visual-text">Новый котик встает между другими!</div>
+                    </div>
+
+                    <div class="explanation-text">
+                        <h4>Шаг за шагом:</h4>
+                        <ol class="steps-list">
+                            <li>Находим позицию для вставки</li>
+                            <li>Сдвигаем все элементы справа на одну позицию</li>
+                            <li>Вставляем новый элемент</li>
+                            <li>Увеличиваем размер массива</li>
+                        </ol>
+
+                        <div class="real-example">
+                            <div class="example-card">
+                                <div class="example-icon">🚂</div>
+                                <div class="example-text">
+                                    <strong>Пример из жизни:</strong><br />
+                                    Представь поезд с вагонами. Чтобы добавить новый вагон в середину, 
+                                    нужно сначала расцепить поезд, вставить вагон, и снова сцепить!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <h2>👨‍💻 Код вставки в массив</h2>
+                </div>
+
+                <div class="code-examples">
+                    <div class="code-example">
+                        <h4>📝 Вставка в произвольную позицию</h4>
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">insertElement</span>(array, index, element) {</div>
+                            <div class="code-line"><span class="code-indent code-comment">// Сдвигаем элементы вправо</span></div>
+                            <div class="code-line"><span class="code-indent code-keyword">for</span> (let i = array.length; i > index; i--) {</div>
+                            <div class="code-line"><span class="code-indent2">array[i] = array[i - 1];</span></div>
+                            <div class="code-line"><span class="code-indent">}</div>
+                            <div class="code-line"><span class="code-indent code-comment">// Вставляем новый элемент</span></div>
+                            <div class="code-line"><span class="code-indent">array[index] = element;</span></div>
+                            <div class="code-line"><span class="code-indent code-keyword">return</span> array;</div>
+                            <div class="code-line">}</div>
+                        </div>
+                        <p class="code-explanation">
+                            Этот код сдвигает все элементы начиная с позиции вставки, затем вставляет новый элемент! 📥
+                        </p>
+                    </div>
+                </div>
+            </div>
+<!-- Добавляем после раздела "Код вставки в массив" -->
+
+<div class="concept-section">
+    <div class="concept-header">
+        <h2>🔧 Волшебный метод splice()</h2>
+    </div>
+
+    <div class="concept-explanation">
+        <div class="explanation-visual">
+            <div class="splice-demo">
+                <div class="array-visual">
+                    <div class="array-label">Исходный массив:</div>
+                    <div class="array-elements" id="original-array">
+                        <div class="element">🐱</div>
+                        <div class="element">😸</div>
+                        <div class="element">😺</div>
+                        <div class="element">😻</div>
+                    </div>
+                </div>
+                <div class="splice-action">
+                    <div class="action-formula">
+                        <code>splice(1, 2, '😾', '🙀')</code>
+                    </div>
+                    <div class="action-arrow">↓</div>
+                    <div class="action-meaning">
+                        <div>Начиная с индекса <strong>1</strong></div>
+                        <div>Удалить <strong>2</strong> элемента</div>
+                        <div>Добавить <strong>😾 и 🙀</strong></div>
+                    </div>
+                </div>
+                <div class="array-visual">
+                    <div class="array-label">Результат:</div>
+                    <div class="array-elements" id="result-array">
+                        <div class="element">🐱</div>
+                        <div class="element new">😾</div>
+                        <div class="element new">🙀</div>
+                        <div class="element">😻</div>
+                    </div>
+                </div>
+            </div>
+            <div class="visual-text">splice может удалять и добавлять элементы одновременно!</div>
+        </div>
+
+        <div class="explanation-text">
+            <h4>Синтаксис splice:</h4>
+            <div class="syntax-card">
+                <code>array.splice(start, deleteCount, item1, item2, ...)</code>
+            </div>
+            
+            <div class="parameters-list">
+                <div class="parameter">
+                    <strong>start</strong> - индекс начала изменений
+                </div>
+                <div class="parameter">
+                    <strong>deleteCount</strong> - сколько элементов удалить
+                </div>
+                <div class="parameter">
+                    <strong>item1, item2, ...</strong> - элементы для добавления
+                </div>
+            </div>
+
+            <h4 style="margin-top: 2rem;">🎯 Примеры использования:</h4>
+            
+            <div class="splice-examples">
+                <div class="example-item">
+                    <div class="example-title">Только удаление</div>
+                    <div class="example-code">
+                        <code>let cats = ['🐱', '😸', '😺', '😻'];</code><br>
+                        <code>cats.splice(1, 2);</code><br>
+                        <code>// Результат: ['🐱', '😻']</code>
+                    </div>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-title">Только добавление</div>
+                    <div class="example-code">
+                        <code>let cats = ['🐱', '😻'];</code><br>
+                        <code>cats.splice(1, 0, '😸', '😺');</code><br>
+                        <code>// Результат: ['🐱', '😸', '😺', '😻']</code>
+                    </div>
+                </div>
+
+                <div class="example-item">
+                    <div class="example-title">Замена элементов</div>
+                    <div class="example-code">
+                        <code>let cats = ['🐱', '😸', '😻'];</code><br>
+                        <code>cats.splice(1, 1, '😺');</code><br>
+                        <code>// Результат: ['🐱', '😺', '😻']</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="practice-game">
+                <h3>🎮 Игра: Расселение котиков!</h3>
+                <div class="game-container">
+                    <div class="game-instructions">
+                        <button class="btn btn-primary" onclick="startInsertionGame()">
+                            Начать расселение!
+                        </button>
+                    </div>
+
+                    <div class="game-area">
+                        <div class="waiting-cats" id="waiting-cats">
+                            <div class="waiting-label">Котики ждут:</div>
+                            <div class="cats-to-insert" id="cats-to-insert"></div>
+                        </div>
+                        
+                        <div class="boxes-area" id="boxes-area">
+                            <div class="boxes-label">Коробки:</div>
+                            <div class="boxes-container" id="boxes-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="insertion-controls">
+                        <div class="control-group">
+                            <label>Куда вставить?</label>
+                            <select id="insert-position" onchange="updateInsertPosition()">
+                                <option value="start">В начало</option>
+                                <option value="middle">В середину</option>
+                                <option value="end">В конец</option>
+                                <option value="custom">Выбрать позицию</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group" id="custom-position-group" style="display: none;">
+                            <label>Позиция:</label>
+                            <input type="number" id="custom-position" min="0" value="0" onchange="updateCustomPosition()" />
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <button class="btn btn-secondary" onclick="insertCat()" id="insert-btn">
+                            Вставить котика!
+                        </button>
+                        <div class="action-log" id="insertion-log"></div>
+                    </div>
+
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Котиков в коробках:</div>
+                            <div class="stat-value" id="cats-in-boxes">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Осталось расселить:</div>
+                            <div class="stat-value" id="cats-waiting">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Операций вставки:</div>
+                            <div class="stat-value" id="insertion-count">0</div>
+                        </div>
+                    </div>
+
+                    <div class="game-feedback" id="insertion-feedback">
+                        Нажми "Начать расселение" чтобы начать игру!
+                    </div>
+                </div>
+            </div>
+<!-- Добавляем перед lesson-navigation в секции insertion -->
+
+<div class="homework-section">
+    <div class="container">
+        <div class="homework-card">
+            <h2>📚 Домашнее задание: Вставка в массивы</h2>
+            <p class="homework-description">
+                Теперь попробуй применить знания на практике! Реши эти задачи на LeetCode - 
+                они идеально подходят для закрепления темы вставки в массивы.
+            </p>
+
+            <div class="homework-tasks">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty easy">Легкая</div>
+                        <div class="task-number">#1089</div>
+                    </div>
+                    <h3 class="task-title">Duplicate Zeros</h3>
+                    <p class="task-description">
+                        Продублируй все нули в массиве, сдвигая остальные элементы вправа. 
+                        Не изменяй длину массива - элементы, которые не помещаются, отбрасываются.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [1,0,2,3,0,4,5,0] → [1,0,0,2,3,0,0,4]
+                    </div>
+                    <a href="https://leetcode.com/problems/duplicate-zeros/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Используй два прохода по массиву. Сначала посчитай нули, 
+                        затем иди с конца и сдвигай элементы.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty easy">Легкая</div>
+                        <div class="task-number">#88</div>
+                    </div>
+                    <h3 class="task-title">Merge Sorted Array</h3>
+                    <p class="task-description">
+                        Объедини два отсортированных массива в один отсортированный массив. 
+                        Первый массив имеет достаточно места для элементов второго массива.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [1,2,3,0,0,0] + [2,5,6] → [1,2,2,3,5,6]
+                    </div>
+                    <a href="https://leetcode.com/problems/merge-sorted-array/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Начни с конца массивов и вставляй элементы в обратном порядке.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty easy">Легкая</div>
+                        <div class="task-number">#27</div>
+                    </div>
+                    <h3 class="task-title">Remove Element</h3>
+                    <p class="task-description">
+                        Удали все вхождения заданного значения из массива. Верни новую длину массива.
+                        Важно: измени массив на месте, используя O(1) дополнительной памяти.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [3,2,2,3] удалить 3 → [2,2,_,_] длина = 2
+                    </div>
+                    <a href="https://leetcode.com/problems/remove-element/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Используй два указателя - один для чтения, другой для записи.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="lesson-navigation">
+                <button class="btn btn-secondary" onclick="location.href='../index.html'">
+                    ← На главную
+                </button>
+                <button class="btn btn-primary" onclick="showSection('deletion')">
+                    Следующая тема: Удаление из массивов →
+                </button>
+            </div>
+        </div>
+    </section>
+<section id="deletion" class="lesson-section">
+    <div class="container">
+        <div class="lesson-hero">
+            <img class="hero-cat" src="../images/les2_2.png" alt="🐱🗑️" />
+            <p class="lesson-subtitle">
+                Удаление из массивов - учимся убирать элементы как коты, которые наводят порядок!
+            </p>
+        </div>
+
+        <div class="intro-card">
+            <div class="intro-content">
+                <h3>🎯 Что такое удаление из массива?</h3>
+                <br />
+                <p>
+                    Удаление из массива - это когда мы убираем элементы из определенных позиций. 
+                    Представь, что это как навести порядок в коробке с игрушками - убрать сломанные или ненужные!
+                </p>
+
+                <div class="analogy-example">
+                    <div class="analogy-item">
+                        <div class="analogy-icon">📦</div>
+                        <div class="analogy-text">Коробка с игрушками</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🗑️</div>
+                        <div class="analogy-text">Убираем ненужное</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">✨</div>
+                        <div class="analogy-text">Становится просторнее</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <div class="speed-badge medium">O(n)</div>
+                <h2>🗑️ Основные способы удаления</h2>
+            </div>
+
+            <div class="methods-comparison">
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔚</div>
+                        <h3>Из конца</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> cats = ['🐱', '😸', '😺'];</div>
+                            <div class="code-line">cats.pop();</div>
+                            <div class="code-line"><span class="code-comment">// ['🐱', '😸']</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Быстро! Просто убираем последний элемент
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔛</div>
+                        <h3>Из начала</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> cats = ['🐱', '😸', '😺'];</div>
+                            <div class="code-line">cats.shift();</div>
+                            <div class="code-line"><span class="code-comment">// ['😸', '😺']</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Медленнее! Все элементы сдвигаются
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🎯</div>
+                        <h3>Из середины</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> cats = ['🐱', '😸', '😺'];</div>
+                            <div class="code-line">cats.splice(1, 1);</div>
+                            <div class="code-line"><span class="code-comment">// ['🐱', '😺']</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Самый медленный! Сдвигаем много элементов
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>🔍 Как работает удаление из середины?</h2>
+            </div>
+
+            <div class="concept-explanation">
+                <div class="explanation-visual">
+                    <div class="deletion-animation">
+                        <div class="array-before">
+                            <div class="array-label">До удаления:</div>
+                            <div class="array-elements">
+                                <div class="element">🐱</div>
+                                <div class="element to-delete">😸</div>
+                                <div class="element">😺</div>
+                                <div class="element">😻</div>
+                            </div>
+                        </div>
+                        <div class="deletion-arrow">👇 Удаляем элемент с индексом 1</div>
+                        <div class="array-after">
+                            <div class="array-label">После удаления:</div>
+                            <div class="array-elements">
+                                <div class="element">🐱</div>
+                                <div class="element">😺</div>
+                                <div class="element">😻</div>
+                                <div class="element empty">🗑️</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-text">Элементы сдвигаются, чтобы заполнить пустое место!</div>
+                </div>
+
+                <div class="explanation-text">
+                    <h4>Шаг за шагом:</h4>
+                    <ol class="steps-list">
+                        <li>Находим позицию элемента для удаления</li>
+                        <li>Сдвигаем все элементы справа на одну позицию влево</li>
+                        <li>Уменьшаем длину массива на 1</li>
+                    </ol>
+
+                    <div class="real-example">
+                        <div class="example-card">
+                            <div class="example-icon">🚗</div>
+                            <div class="example-text">
+                                <strong>Пример из жизни:</strong><br />
+                                Представь парковку с машинами. Если одна машина уезжает, 
+                                все машины позади нее сдвигаются вперед, чтобы не было пустого места!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>👨‍💻 Код удаления из массива</h2>
+            </div>
+
+            <div class="code-examples">
+                <div class="code-example">
+                    <h4>📝 Удаление элемента по индексу</h4>
+                    <div class="simple-code">
+                        <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">removeElement</span>(array, index) {</div>
+                        <div class="code-line"><span class="code-indent code-comment">// Сдвигаем элементы влево</span></div>
+                        <div class="code-line"><span class="code-indent code-keyword">for</span> (let i = index; i < array.length - 1; i++) {</div>
+                        <div class="code-line"><span class="code-indent2">array[i] = array[i + 1];</span></div>
+                        <div class="code-line"><span class="code-indent">}</div>
+                        <div class="code-line"><span class="code-indent code-comment">// Уменьшаем длину массива</span></div>
+                        <div class="code-line"><span class="code-indent">array.length = array.length - 1;</span></div>
+                        <div class="code-line"><span class="code-indent code-keyword">return</span> array;</div>
+                        <div class="code-line">}</div>
+                    </div>
+                    <p class="code-explanation">
+                        Этот код сдвигает все элементы после удаляемого, затем уменьшает длину массива! 🗑️
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <h4>🎯 Удаление по значению</h4>
+                    <div class="simple-code">
+                        <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">removeByValue</span>(array, value) {</div>
+                        <div class="code-line"><span class="code-indent code-keyword">let</span> writeIndex = 0;</div>
+                        <div class="code-line"><span class="code-indent code-keyword">for</span> (let readIndex = 0; readIndex < array.length; readIndex++) {</div>
+                        <div class="code-line"><span class="code-indent2 code-keyword">if</span> (array[readIndex] !== value) {</div>
+                        <div class="code-line"><span class="code-indent3">array[writeIndex] = array[readIndex];</span></div>
+                        <div class="code-line"><span class="code-indent3">writeIndex++;</span></div>
+                        <div class="code-line"><span class="code-indent2">}</span></div>
+                        <div class="code-line"><span class="code-indent">}</span></div>
+                        <div class="code-line"><span class="code-indent">array.length = writeIndex;</span></div>
+                        <div class="code-line"><span class="code-indent code-keyword">return</span> array;</div>
+                        <div class="code-line">}</div>
+                    </div>
+                    <p class="code-explanation">
+                        Два указателя! Один читает, другой пишет - пропускаем ненужные значения! 🎯
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice-game">
+            <h3>🎮 Игра: Уборка в кошачьем доме!</h3>
+            <div class="game-container">
+                <div class="game-instructions">
+                    <button class="btn btn-primary" onclick="startDeletionGame()">
+                        Начать уборку!
+                    </button>
+                </div>
+
+                <div class="game-area">
+                    <div class="boxes-area" id="deletion-boxes">
+                        <div class="boxes-label">Коробки с предметами:</div>
+                        <div class="boxes-container" id="deletion-container"></div>
+                    </div>
+                    
+                    <div class="trash-area" id="trash-area">
+                        <div class="trash-label">Корзина:</div>
+                        <div class="trash-container" id="trash-container"></div>
+                    </div>
+                </div>
+
+                <div class="deletion-controls">
+                    <div class="control-group">
+                        <label>Что будем удалять?</label>
+                        <select id="deletion-type" onchange="updateDeletionType()">
+                            <option value="byIndex">По индексу</option>
+                            <option value="byValue">По значению</option>
+                            <option value="multiple">Несколько подряд</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group" id="index-control">
+                        <label>Индекс для удаления:</label>
+                        <input type="number" id="delete-index" min="0" value="0" onchange="updateDeletionParams()" />
+                    </div>
+                    
+                    <div class="control-group" id="value-control" style="display: none;">
+                        <label>Значение для удаления:</label>
+                        <select id="delete-value" onchange="updateDeletionParams()">
+                            <option value="🧦">🧦 Носки</option>
+                            <option value="📏">📏 Линейка</option>
+                            <option value="🔑">🔑 Ключи</option>
+                            <option value="💎">💎 Камень</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group" id="count-control" style="display: none;">
+                        <label>Сколько удалить:</label>
+                        <input type="number" id="delete-count" min="1" value="1" onchange="updateDeletionParams()" />
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button class="btn btn-secondary" onclick="deleteItem()" id="delete-btn">
+                        Удалить выбранное!
+                    </button>
+                    <div class="action-log" id="deletion-log"></div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Предметов осталось:</div>
+                        <div class="stat-value" id="items-remaining">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">В корзине:</div>
+                        <div class="stat-value" id="items-in-trash">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Операций удаления:</div>
+                        <div class="stat-value" id="deletion-count">0</div>
+                    </div>
+                </div>
+
+                <div class="game-feedback" id="deletion-feedback">
+                    Нажми "Начать уборку" чтобы начать игру!
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-section">
+            <div class="container">
+                <div class="homework-card">
+                    <h2>📚 Домашнее задание: Удаление из массивов</h2>
+                    <p class="homework-description">
+                        Закрепи тему удаления из массивов с этими практическими задачами!
+                    </p>
+
+                    <div class="homework-tasks">
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#27</div>
+                            </div>
+                            <h3 class="task-title">Remove Element</h3>
+                            <p class="task-description">
+                                Удали все вхождения заданного значения из массива. Верни новую длину массива.
+                                Измени массив на месте, используя O(1) дополнительной памяти.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [3,2,2,3] удалить 3 → [2,2,_,_] длина = 2
+                            </div>
+                            <a href="https://leetcode.com/problems/remove-element/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй два указателя - один для чтения, другой для записи.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#26</div>
+                            </div>
+                            <h3 class="task-title">Remove Duplicates from Sorted Array</h3>
+                            <p class="task-description">
+                                Удали дубликаты из отсортированного массива. Верни новую длину массива.
+                                Дубликаты должны быть удалены на месте с O(1) дополнительной памяти.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [1,1,2,2,3] → [1,2,3,_,_] длина = 3
+                            </div>
+                            <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Сравнивай текущий элемент с предыдущим уникальным элементом.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#283</div>
+                            </div>
+                            <h3 class="task-title">Move Zeroes</h3>
+                            <p class="task-description">
+                                Перемести все нули в конец массива, сохраняя относительный порядок ненулевых элементов.
+                                Сделай это на месте, не копируя массив.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [0,1,0,3,12] → [1,3,12,0,0]
+                            </div>
+                            <a href="https://leetcode.com/problems/move-zeroes/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Это вариация удаления - сначала удали нули, затем добавь их в конец.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-navigation">
+            <button class="btn btn-secondary" onclick="showSection('insertion')">
+                ← Вставка в массивы
+            </button>
+            <button class="btn btn-primary" onclick="showSection('copying')">
+                Следующая тема: Копирование массивов →
+            </button>
+        </div>
+    </div>
+</section>
+   <section id="copying" class="lesson-section">
+    <div class="container">
+        <div class="lesson-hero">
+            <img class="hero-cat" src="../images/les2_3.png" alt="🐱📋" />
+            <p class="lesson-subtitle">
+                Копирование массивов - учимся создавать копии как коты, которые любят иметь запасные варианты!
+            </p>
+        </div>
+
+        <div class="intro-card">
+            <div class="intro-content">
+                <h3>🎯 Что такое копирование массивов?</h3>
+                <br />
+                <p>
+                    Копирование массивов - это создание новой независимой копии массива. 
+                    Представь, что это как сделать фотографию семьи котиков - у тебя есть оригинал и копия!
+                </p>
+
+                <div class="analogy-example">
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🐱</div>
+                        <div class="analogy-text">Оригинальные котики</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">📸</div>
+                        <div class="analogy-text">Делаем фотографию</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🖼️</div>
+                        <div class="analogy-text">Имеем две версии</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <div class="speed-badge medium">O(n)</div>
+                <h2>📋 Основные способы копирования</h2>
+            </div>
+
+            <div class="methods-comparison">
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔗</div>
+                        <h3>Поверхностное копирование</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> original = ['🐱', '😸'];</div>
+                            <div class="code-line"><span class="code-keyword">let</span> copy = [...original];</div>
+                            <div class="code-line"><span class="code-comment">// Или: let copy = original.slice();</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Копирует только первый уровень. Быстро, но объекты внутри все равно ссылаются на оригинал
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔍</div>
+                        <h3>Глубокое копирование</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> original = ['🐱', {name: 'Мурзик'}];</div>
+                            <div class="code-line"><span class="code-keyword">let</span> copy = JSON.parse(JSON.stringify(original));</div>
+                            <div class="code-line"><span class="code-comment">// Или использовать библиотеки</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Копирует все уровни вложенности. Медленнее, но полностью независимая копия
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">⚠️</div>
+                        <h3>Ссылочное присваивание</h3>
+                    </div>
+                    <div class="method-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">let</span> original = ['🐱', '😸'];</div>
+                            <div class="code-line"><span class="code-keyword">let</span> reference = original;</div>
+                            <div class="code-line"><span class="code-comment">// Это НЕ копия! Только ссылка</span></div>
+                        </div>
+                    </div>
+                    <div class="method-description">
+                        Это не копирование! Обе переменные указывают на один и тот же массив в памяти
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>🔍 Разница между ссылкой и копией</h2>
+            </div>
+
+            <div class="concept-explanation">
+                <div class="explanation-visual">
+                    <div class="reference-vs-copy">
+                        <div class="memory-diagram">
+                            <div class="memory-cell original">
+                                <div class="memory-label">Оригинал</div>
+                                <div class="array-box">
+                                    <div class="element">🐱</div>
+                                    <div class="element">😸</div>
+                                </div>
+                                <div class="memory-address">0x1234</div>
+                            </div>
+                            
+                            <div class="reference-arrow">➡️ Ссылка</div>
+                            
+                            <div class="memory-cell reference">
+                                <div class="memory-label">Ссылка</div>
+                                <div class="array-box same">
+                                    <div class="element">🐱</div>
+                                    <div class="element">😸</div>
+                                </div>
+                                <div class="memory-address">0x1234</div>
+                            </div>
+                            
+                            <div class="copy-arrow">➡️ Копия</div>
+                            
+                            <div class="memory-cell copy">
+                                <div class="memory-label">Копия</div>
+                                <div class="array-box different">
+                                    <div class="element">🐱</div>
+                                    <div class="element">😸</div>
+                                </div>
+                                <div class="memory-address">0x5678</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-text">Ссылка указывает на тот же массив, копия создает новый в памяти!</div>
+                </div>
+
+                <div class="explanation-text">
+                    <h4>Ключевые отличия:</h4>
+                    <div class="differences-list">
+                        <div class="difference-item">
+                            <div class="diff-icon">🔗</div>
+                            <div class="diff-text">
+                                <strong>Ссылка:</strong> Изменения в одной переменной влияют на другую
+                            </div>
+                        </div>
+                        <div class="difference-item">
+                            <div class="diff-icon">📋</div>
+                            <div class="diff-text">
+                                <strong>Копия:</strong> Изменения в копии не влияют на оригинал
+                            </div>
+                        </div>
+                        <div class="difference-item">
+                            <div class="diff-icon">💾</div>
+                            <div class="diff-text">
+                                <strong>Память:</strong> Ссылка не занимает дополнительной памяти
+                            </div>
+                        </div>
+                        <div class="difference-item">
+                            <div class="diff-icon">⚡</div>
+                            <div class="diff-text">
+                                <strong>Скорость:</strong> Создание ссылки мгновенно, копирование требует времени
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="real-example">
+                        <div class="example-card">
+                            <div class="example-icon">🏠</div>
+                            <div class="example-text">
+                                <strong>Пример из жизни:</strong><br />
+                                Представь, что у тесть есть ключи от дома. Если ты дашь другу копию ключа (копия массива) - 
+                                он может сделать что-то со своим ключом, и твой ключ не изменится. 
+                                Но если ты дашь ему свой ключ (ссылка) - вы оба используете один и тот же ключ!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>👨‍💻 Методы копирования в JavaScript</h2>
+            </div>
+
+            <div class="code-examples">
+                <div class="code-example">
+                    <h4>📝 Поверхностное копирование</h4>
+                    <div class="simple-code">
+                        <div class="code-line"><span class="code-comment">// Spread оператор (рекомендуется)</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> copy1 = [...original];</div>
+                        <br>
+                        <div class="code-line"><span class="code-comment">// Метод slice()</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> copy2 = original.slice();</div>
+                        <br>
+                        <div class="code-line"><span class="code-comment">// Array.from()</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> copy3 = Array.from(original);</div>
+                        <br>
+                        <div class="code-line"><span class="code-comment">// concat()</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> copy4 = original.concat();</div>
+                    </div>
+                    <p class="code-explanation">
+                        Все эти методы создают поверхностную копию. Выбирай любой - они работают одинаково! 📋
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <h4>🎯 Глубокое копирование</h4>
+                    <div class="simple-code">
+                        <div class="code-line"><span class="code-comment">// JSON методы (для простых данных)</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> deepCopy1 = JSON.parse(JSON.stringify(original));</div>
+                        <br>
+                        <div class="code-line"><span class="code-comment">// Structured Clone (современный способ)</span></div>
+                        <div class="code-line"><span class="code-keyword">let</span> deepCopy2 = structuredClone(original);</div>
+                        <br>
+                        <div class="code-line"><span class="code-comment">// Рекурсивная функция</span></div>
+                        <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">deepCopy</span>(obj) {</div>
+                        <div class="code-line"><span class="code-indent code-keyword">if</span> (typeof obj !== 'object' || obj === null) {</div>
+                        <div class="code-line"><span class="code-indent2 code-keyword">return</span> obj;</div>
+                        <div class="code-line"><span class="code-indent">}</span></div>
+                        <div class="code-line"><span class="code-indent code-keyword">return</span> Array.isArray(obj) </div>
+                        <div class="code-line"><span class="code-indent2">? obj.map(item => deepCopy(item))</span></div>
+                        <div class="code-line"><span class="code-indent2">: Object.fromEntries(</span></div>
+                        <div class="code-line"><span class="code-indent3">Object.entries(obj).map(([key, val]) => [key, deepCopy(val)])</span></div>
+                        <div class="code-line"><span class="code-indent2">);</span></div>
+                        <div class="code-line">}</div>
+                    </div>
+                    <p class="code-explanation">
+                        Глубокое копирование нужно когда в массиве есть объекты или другие массивы! 🔍
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice-game">
+            <h3>🎮 Игра: Фотостудия для котиков!</h3>
+            <div class="game-container">
+                <div class="game-instructions">
+                    <button class="btn btn-primary" onclick="startCopyingGame()">
+                        Открыть фотостудию!
+                    </button>
+                </div>
+
+                <div class="copying-game-area">
+                    <div class="original-section">
+                        <div class="section-label">Оригинальные котики:</div>
+                        <div class="cats-display" id="original-cats"></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-small" onclick="addCatToOriginal()">+ Добавить котика</button>
+                            <button class="btn btn-small" onclick="changeOriginalCat()">✏️ Изменить</button>
+                        </div>
+                    </div>
+
+                    <div class="copying-methods">
+                        <div class="method-option">
+                            <input type="radio" id="ref-method" name="copy-method" value="reference" checked 
+                                   onchange="selectCopyMethod('reference')">
+                            <label for="ref-method">🔗 Ссылка (не копия!)</label>
+                        </div>
+                        <div class="method-option">
+                            <input type="radio" id="shallow-method" name="copy-method" value="shallow"
+                                   onchange="selectCopyMethod('shallow')">
+                            <label for="shallow-method">📋 Поверхностная копия</label>
+                        </div>
+                        <div class="method-option">
+                            <input type="radio" id="deep-method" name="copy-method" value="deep"
+                                   onchange="selectCopyMethod('deep')">
+                            <label for="deep-method">🔍 Глубокая копия</label>
+                        </div>
+                        
+                        <button class="btn btn-secondary" onclick="createCopy()" id="create-copy-btn">
+                            Создать копию!
+                        </button>
+                    </div>
+
+                    <div class="copy-section">
+                        <div class="section-label" id="copy-label">Копия котиков:</div>
+                        <div class="cats-display" id="copy-cats"></div>
+                        <div class="action-buttons">
+                            <button class="btn btn-small" onclick="addCatToCopy()">+ Добавить котика</button>
+                            <button class="btn btn-small" onclick="changeCopyCat()">✏️ Изменить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-result">
+                    <div class="result-header">Результат сравнения:</div>
+                    <div class="result-details" id="comparison-result">
+                        Выбери метод копирования и нажми "Создать копию"!
+                    </div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Оригинал изменен:</div>
+                        <div class="stat-value" id="original-changes">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Копия изменена:</div>
+                        <div class="stat-value" id="copy-changes">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Создано копий:</div>
+                        <div class="stat-value" id="copies-created">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-section">
+            <div class="container">
+                <div class="homework-card">
+                    <h2>📚 Домашнее задание: Копирование массивов</h2>
+                    <p class="homework-description">
+                        Закрепи тему копирования массивов с этими практическими задачами!
+                    </p>
+
+                    <div class="homework-tasks">
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#1929</div>
+                            </div>
+                            <h3 class="task-title">Concatenation of Array</h3>
+                            <p class="task-description">
+                                Создай массив-конкатенацию: соедини исходный массив с его копией.
+                                Верни новый массив длиной 2n, где n - длина исходного массива.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [1,2,1] → [1,2,1,1,2,1]
+                            </div>
+                            <a href="https://leetcode.com/problems/concatenation-of-array/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй spread оператор или метод concat().
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#1470</div>
+                            </div>
+                            <h3 class="task-title">Shuffle the Array</h3>
+                            <p class="task-description">
+                                Перемешай массив согласно шаблону: [x1,x2,...,xn,y1,y2,...,yn] → [x1,y1,x2,y2,...,xn,yn]
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [2,5,1,3,4,7] → [2,3,5,4,1,7]
+                            </div>
+                            <a href="https://leetcode.com/problems/shuffle-the-array/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Создай новый массив и заполняй его элементами из двух половин исходного.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#566</div>
+                            </div>
+                            <h3 class="task-title">Reshape the Matrix</h3>
+                            <p class="task-description">
+                                Преобразуй матрицу (2D массив) в новую матрицу с заданными размерами.
+                                Сохрани исходный порядок элементов.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [[1,2],[3,4]] в 1x4 → [[1,2,3,4]]
+                            </div>
+                            <a href="https://leetcode.com/problems/reshape-the-matrix/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Преобразуй матрицу в одномерный массив, затем создай новую матрицу.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-navigation">
+            <button class="btn btn-secondary" onclick="showSection('deletion')">
+                ← Удаление из массивов
+            </button>
+            <button class="btn btn-primary" onclick="location.href='../index.html'">
+                Завершить урок 🎉
+            </button>
+        </div>
+    </div>
+</section>
+
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/lesson2/navigation.js"></script>
+    <script src="../scripts/lesson2/insertion.js"></script>
+    <script src="../scripts/lesson2/deletion.js"></script>
+    <script src="../scripts/lesson2/copying.js"></script>
+</body>
+</html>

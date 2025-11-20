@@ -87,4 +87,48 @@ window.addEventListener('resize', function() {
     }
 });
 
+function goToLesson(lessonNumber) {
+    switch(lessonNumber) {
+        case 1:
+            window.location.href = 'lessons/lesson1.html';
+            break;
+        case 2:
+            window.location.href = 'lessons/lesson2.html';
+            break;
+        default:
+            console.log('Урок не найден');
+    }
+}
+
+function startLearning() {
+    window.location.href = 'lessons/lesson1.html';
+}
+
+function scrollToFeatures() {
+    document.getElementById('features').scrollIntoView({ 
+        behavior: 'smooth' 
+    });
+}
+
+// Mobile menu functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+    }
+    
+    // Close mobile menu when clicking on links
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            mobileMenuBtn.classList.remove('active');
+        });
+    });
+});
 console.log('🐱 AlgorithmCats - Изучай алгоритмы с удовольствием!');
