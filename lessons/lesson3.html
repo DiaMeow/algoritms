@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Урок 3: Схождение двух указателей</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/lesson3.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">🐱</div>
+                    <span class="logo-text">Algorithm<span class="logo-accent">Cats</span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Главная</a></li>
+                    <li><a href="#converging" class="nav-link" onclick="showSection('converging')">Схождение двух указателей</a></li>
+                    <li><a href="#parallel" class="nav-link" onclick="showSection('parallel')">Параллельные указатели</a></li>
+                    <li><a href="#practice" class="nav-link" onclick="showSection('practice')">Практика</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="converging" class="lesson-section active">
+        <div class="container">
+            <div class="lesson-hero">
+                <img class="hero-cat" src="../images/les3_1.png" alt="🐱🎯" />
+                <h1 class="lesson-title">Схождение двух указателей</h1>
+                <p class="lesson-subtitle">
+                    Два указателя, сходящиеся к центру - как два котика, идущих навстречу друг другу!
+                </p>
+            </div>
+
+            <div class="intro-card">
+                <div class="intro-content">
+                    <h3>🎯 Что такое Схождение двух указателей</h3>
+                    <br />
+                    <p>
+                        Схождение двух указателей - это техника, где мы используем два указателя, 
+                        которые начинаются с разных концов массива и движутся навстречу друг другу. 
+                        Идеально для поиска пар, палиндромов и многого другого!
+                    </p>
+
+                    <div class="analogy-example">
+                        <div class="analogy-item">
+                            <div class="analogy-icon">🐱</div>
+                            <div class="analogy-text">Котик слева  и котик справа</div>
+                        </div>
+                        <div class="analogy-item">
+                            <div class="analogy-icon">🚶‍♂️➡️⬅️🚶‍♀️</div>
+                            <div class="analogy-text">Идут навстречу</div>
+                        </div>
+                        <div class="analogy-item">
+                            <div class="analogy-icon">😺</div>
+                            <div class="analogy-text">Встречаются в середине</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <div class="speed-badge fast">O(n)</div>
+                    <h2>🚀 Преимущества техники</h2>
+                </div>
+
+                <div class="methods-comparison">
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">⚡</div>
+                            <h3>Эффективность</h3>
+                        </div>
+                        <div class="method-description">
+                            Линейная сложность O(n) вместо квадратичной O(n²) при решении задач поиска пар
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">💾</div>
+                            <h3>Экономия памяти</h3>
+                        </div>
+                        <div class="method-description">
+                            Работает с O(1) дополнительной памяти - не требует создания новых структур данных
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <div class="method-header">
+                            <div class="method-icon">🎯</div>
+                            <h3>Простота</h3>
+                        </div>
+                        <div class="method-description">
+                            Интуитивно понятный подход - два указателя движутся навстречу друг другу
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <h2>🔍 Как работает Схождение двух указателей</h2>
+                </div>
+
+                <div class="concept-explanation">
+                    <div class="explanation-visual">
+                        <div class="pointers-animation">
+                            <div class="array-visual">
+                                <div class="array-label">Массив:</div>
+                                <div class="array-elements" id="converging-demo-array">
+                                    <div class="element">1</div>
+                                    <div class="element">3</div>
+                                    <div class="element">5</div>
+                                    <div class="element">7</div>
+                                    <div class="element">9</div>
+                                </div>
+                            </div>
+                            <div class="pointers-container">
+                                <div class="pointer left-pointer" id="left-pointer">L</div>
+                                <div class="pointer right-pointer" id="right-pointer">R</div>
+                            </div>
+                            <div class="animation-controls">
+                                <button class="btn btn-small" onclick="nextConvergingStep()">Следующий шаг</button>
+                                <button class="btn btn-small" onclick="resetConvergingDemo()">С начала</button>
+                            </div>
+                        </div>
+                        <div class="visual-text">Указатели движутся навстречу, пока не встретятся!</div>
+                    </div>
+
+                    <div class="explanation-text">
+                        <h4>Алгоритм шаг за шагом:</h4>
+                        <ol class="steps-list">
+                            <li>Инициализируем left = 0, right = n-1</li>
+                            <li>Пока left < right выполняем цикл</li>
+                            <li>На каждом шаге проверяем условие задачи</li>
+                            <li>Двигаем left++ или right-- в зависимости от условия</li>
+                            <li>Повторяем пока указатели не встретятся</li>
+                        </ol>
+
+                        <div class="real-example">
+                            <div class="example-card">
+                                <div class="example-icon">🤝</div>
+                                <div class="example-text">
+                                    <strong>Пример из жизни:</strong><br />
+                                    Представь двух друзей в длинном коридоре. Они начинают с разных концов, 
+                                    идут навстречу и встречаются где-то посередине, чтобы обняться!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <h2>👨‍💻 Базовый шаблон кода</h2>
+                </div>
+
+                <div class="code-examples">
+                    <div class="code-example">
+                        <h4>📝 Универсальный шаблон</h4>
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">convergingTwoPointers</span>(array) {</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> left = <span class="code-number">0</span>;</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> right = array.length - <span class="code-number">1</span>;</div>
+                            <div class="code-line"><span class="code-indent"></div>
+                            <div class="code-line"><span class="code-indent code-keyword">while</span> (left < right) {</div>
+                            <div class="code-line"><span class="code-indent2 code-comment">// Проверяем условие задачи</span></div>
+                            <div class="code-line"><span class="code-indent2 code-keyword">if</span> (condition) {</div>
+                            <div class="code-line"><span class="code-indent3 code-comment">// Двигаем левый указатель</span></div>
+                            <div class="code-line"><span class="code-indent3">left++;</span></div>
+                            <div class="code-line"><span class="code-indent2">} <span class="code-keyword">else</span> {</div>
+                            <div class="code-line"><span class="code-indent3 code-comment">// Двигаем правый указатель</span></div>
+                            <div class="code-line"><span class="code-indent3">right--;</span></div>
+                            <div class="code-line"><span class="code-indent2">}</div>
+                            <div class="code-line"><span class="code-indent">}</div>
+                            <div class="code-line"><span class="code-indent"></div>
+                            <div class="code-line"><span class="code-indent code-keyword">return</span> result;</div>
+                            <div class="code-line">}</div>
+                        </div>
+                        <p class="code-explanation">
+                            Этот шаблон подходит для большинства задач с converging pointers! 🎯
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-section">
+                <div class="concept-header">
+                    <h2>🎯 Классические задачи</h2>
+                </div>
+
+                <div class="problems-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div class="problem-icon">🔍</div>
+                            <h3>Two Sum в отсортированном массиве</h3>
+                        </div>
+                        <div class="problem-description">
+                            Найди пару чисел, которые в сумме дают целевое значение
+                        </div>
+                        <div class="problem-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">twoSum</span>(numbers, target) {</div>
+                                <div class="code-line"><span class="code-indent code-keyword">let</span> left = <span class="code-number">0</span>, right = numbers.length - <span class="code-number">1</span>;</div>
+                                <div class="code-line"><span class="code-indent code-keyword">while</span> (left < right) {</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">const</span> sum = numbers[left] + numbers[right];</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">if</span> (sum === target) <span class="code-keyword">return</span> [left, right];</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">else</span> <span class="code-keyword">if</span> (sum < target) left++;</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">else</span> right--;</div>
+                                <div class="code-line"><span class="code-indent">}</div>
+                                <div class="code-line">}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div class="problem-icon">🔄</div>
+                            <h3>Проверка палиндрома</h3>
+                        </div>
+                        <div class="problem-description">
+                            Проверь, является ли строка палиндромом (читается одинаково с обеих сторон)
+                        </div>
+                        <div class="problem-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">isPalindrome</span>(s) {</div>
+                                <div class="code-line"><span class="code-indent code-keyword">let</span> left = <span class="code-number">0</span>, right = s.length - <span class="code-number">1</span>;</div>
+                                <div class="code-line"><span class="code-indent code-keyword">while</span> (left < right) {</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">if</span> (s[left] !== s[right]) <span class="code-keyword">return</span> <span class="code-keyword">false</span>;</div>
+                                <div class="code-line"><span class="code-indent2">left++;</span></div>
+                                <div class="code-line"><span class="code-indent2">right--;</span></div>
+                                <div class="code-line"><span class="code-indent">}</div>
+                                <div class="code-line"><span class="code-indent code-keyword">return</span> <span class="code-keyword">true</span>;</div>
+                                <div class="code-line">}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div class="problem-icon">💧</div>
+                            <h3>Container With Most Water</h3>
+                        </div>
+                        <div class="problem-description">
+                            Найди два столбца, которые образуют контейнер с максимальной площадью
+                        </div>
+                        <div class="problem-code">
+                            <div class="simple-code">
+                                <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">maxArea</span>(height) {</div>
+                                <div class="code-line"><span class="code-indent code-keyword">let</span> left = <span class="code-number">0</span>, right = height.length - <span class="code-number">1</span>;</div>
+                                <div class="code-line"><span class="code-indent code-keyword">let</span> maxArea = <span class="code-number">0</span>;</div>
+                                <div class="code-line"><span class="code-indent code-keyword">while</span> (left < right) {</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">const</span> area = Math.min(height[left], height[right]) * (right - left);</div>
+                                <div class="code-line"><span class="code-indent2">maxArea = Math.max(maxArea, area);</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">if</span> (height[left] < height[right]) left++;</div>
+                                <div class="code-line"><span class="code-indent2 code-keyword">else</span> right--;</div>
+                                <div class="code-line"><span class="code-indent">}</div>
+                                <div class="code-line"><span class="code-indent code-keyword">return</span> maxArea;</div>
+                                <div class="code-line">}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-game">
+                <h3>🎮 Игра: Встреча котиков!</h3>
+                <div class="game-container">
+                    <div class="game-instructions">
+                        <button class="btn btn-primary" onclick="startConvergingGame()">
+                            Начать игру!
+                        </button>
+                    </div>
+
+                    <div class="game-area">
+                        <div class="path-visualization">
+                            <div class="path-container" id="converging-path">
+                                <!-- Путь будет заполнен JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="cats-container">
+                            <div class="cat left-cat" id="left-cat">🐱</div>
+                            <div class="cat right-cat" id="right-cat">😺</div>
+                        </div>
+                    </div>
+
+                    <div class="game-controls">
+                        <div class="control-group">
+                            <label>Выбери задачу:</label>
+                            <select id="problem-type" onchange="changeProblemType()">
+                                <option value="twoSum">Two Sum</option>
+                                <option value="palindrome">Палиндром</option>
+                                <option value="container">Max Container</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <button class="btn btn-secondary" onclick="nextStep()" id="next-step-btn">
+                                Следующий шаг
+                            </button>
+                            <button class="btn btn-secondary" onclick="autoPlay()" id="auto-play-btn">
+                                Автопроигрывание
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <div class="action-log" id="converging-log"></div>
+                    </div>
+
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Шагов выполнено:</div>
+                            <div class="stat-value" id="steps-count">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Левый указатель:</div>
+                            <div class="stat-value" id="left-pointer-pos">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Правый указатель:</div>
+                            <div class="stat-value" id="right-pointer-pos">0</div>
+                        </div>
+                    </div>
+
+                    <div class="game-feedback" id="converging-feedback">
+                        Нажми "Начать игру" чтобы начать!
+                    </div>
+                </div>
+            </div>
+
+<div class="homework-section">
+    <div class="container">
+        <div class="homework-card">
+            <h2 style="margin-bottom: 20px;">📚 Домашнее задание</h2>
+
+            <div class="homework-tasks">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty easy">Легкая</div>
+                        <div class="task-number">#167</div>
+                    </div>
+                    <h3 class="task-title">Two Sum II - Input Array Is Sorted</h3>
+                    <p class="task-description">
+                        Найди два числа в отсортированном массиве, которые в сумме дают целевое значение.
+                        Верни индексы этих чисел (индексы начинаются с 1).
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> numbers = [2,7,11,15], target = 9 → [1,2]
+                    </div>
+                    <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Используй converging pointers! Если сумма больше target - двигай правый указатель, если меньше - левый.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty easy">Легкая</div>
+                        <div class="task-number">#125</div>
+                    </div>
+                    <h3 class="task-title">Valid Palindrome</h3>
+                    <p class="task-description">
+                        Проверь, является ли строка палиндромом, учитывая только буквенно-цифровые символы и игнорируя регистр.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> "A man, a plan, a canal: Panama" → true
+                    </div>
+                    <a href="https://leetcode.com/problems/valid-palindrome/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Пропускай не-буквенно-цифровые символы. Сравнивай символы, приведенные к нижнему регистру.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty medium">Средняя</div>
+                        <div class="task-number">#11</div>
+                    </div>
+                    <h3 class="task-title">Container With Most Water</h3>
+                    <p class="task-description">
+                        Найди два столбца, которые вместе с осью X образуют контейнер, содержащий наибольшее количество воды.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [1,8,6,2,5,4,8,3,7] → 49
+                    </div>
+                    <a href="https://leetcode.com/problems/container-with-most-water/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Площадь = min(height[left], height[right]) * (right - left). 
+                        Двигай указатель с меньшей высотой.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty medium">Средняя</div>
+                        <div class="task-number">#15</div>
+                    </div>
+                    <h3 class="task-title">3Sum</h3>
+                    <p class="task-description">
+                        Найди все уникальные тройки чисел в массиве, которые в сумме дают 0.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [-1,0,1,2,-1,-4] → [[-1,-1,2],[-1,0,1]]
+                    </div>
+                    <a href="https://leetcode.com/problems/3sum/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Отсортируй массив. Для каждого элемента используй converging pointers для поиска пар, дающих -nums[i].
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty medium">Средняя</div>
+                        <div class="task-number">#16</div>
+                    </div>
+                    <h3 class="task-title">3Sum Closest</h3>
+                    <p class="task-description">
+                        Найди тройку чисел в массиве, сумма которых наиболее близка к заданному target.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [-1,2,1,-4], target = 1 → 2
+                    </div>
+                    <a href="https://leetcode.com/problems/3sum-closest/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Похоже на 3Sum, но отслеживай минимальную разницу между суммой и target.
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-difficulty medium">Средняя</div>
+                        <div class="task-number">#18</div>
+                    </div>
+                    <h3 class="task-title">4Sum</h3>
+                    <p class="task-description">
+                        Найди все уникальные четверки чисел в массиве, которые в сумме дают target.
+                    </p>
+                    <div class="task-example">
+                        <strong>Пример:</strong> [1,0,-1,0,-2,2], target = 0 → [[-2,-1,1,2],[-2,0,0,2],[-1,0,0,1]]
+                    </div>
+                    <a href="https://leetcode.com/problems/4sum/" 
+                       target="_blank" 
+                       class="btn btn-task">
+                        🚀 Решить задачу
+                    </a>
+                    <div class="task-hint">
+                        <strong>Подсказка:</strong> Расширь подход 3Sum, добавив еще один вложенный цикл. Используй converging pointers для последних двух чисел.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="lesson-navigation">
+                <button class="btn btn-secondary" onclick="location.href='../index.html'">
+                    ← На главную
+                </button>
+                <button class="btn btn-primary" onclick="showSection('parallel')">
+                    Следующая тема: Параллельные два указателя →
+                </button>
+            </div>
+        </div>
+    </section>
+
+<section id="parallel" class="lesson-section">
+    <div class="container">
+        <div class="lesson-hero">
+            <img class="hero-cat" src="../images/les3_2.png" alt="🐱🚶‍♂️" />
+            <h1 class="lesson-title">Параллельные два указателя</h1>
+            <p class="lesson-subtitle">
+                Два указателя, движущиеся параллельно - как два котика, идущих в одном направлении!
+            </p>
+        </div>
+
+        <div class="intro-card">
+            <div class="intro-content">
+                <h3>🎯 Что такое Параллельные два указателя?</h3>
+                <br />
+                <p>
+                    Параллельные два указателя - это техника, где два указателя движутся в одном направлении, 
+                    но с разной скоростью или с разными условиями. Идеально для работы с двумя массивами, 
+                    раздвижным окном и задач с условиями!
+                </p>
+
+                <div class="analogy-example">
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🐱</div>
+                        <div class="analogy-text">Быстрый котик</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🚶‍♂️➡️🚶‍♂️</div>
+                        <div class="analogy-text">Идут вместе</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">😺</div>
+                        <div class="analogy-text">Медленный котик</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <div class="speed-badge fast">O(n)</div>
+                <h2>🚀 Когда использовать Параллельные указатели?</h2>
+            </div>
+
+            <div class="methods-comparison">
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔍</div>
+                        <h3>Два массива</h3>
+                    </div>
+                    <div class="method-description">
+                        Когда нужно сравнивать или объединять два отсортированных массива
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🔄</div>
+                        <h3>Раздвижное окно</h3>
+                    </div>
+                    <div class="method-description">
+                        Для задач с подмассивами фиксированной или переменной длины
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">⚡</div>
+                        <h3>Быстро и медленно</h3>
+                    </div>
+                    <div class="method-description">
+                        Когда один указатель движется быстрее другого (задачи с циклами)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>🔍 Как работает Параллельные два указателя?</h2>
+            </div>
+
+            <div class="concept-explanation">
+                <div class="explanation-visual">
+                    <div class="parallel-animation">
+                        <div class="array-visual">
+                            <div class="array-label">Массив 1:</div>
+                            <div class="array-elements" id="parallel-demo-array1">
+                                <div class="element">1</div>
+                                <div class="element">3</div>
+                                <div class="element">5</div>
+                            </div>
+                        </div>
+                        <div class="array-visual">
+                            <div class="array-label">Массив 2:</div>
+                            <div class="array-elements" id="parallel-demo-array2">
+                                <div class="element">2</div>
+                                <div class="element">4</div>
+                                <div class="element">6</div>
+                            </div>
+                        </div>
+                        <div class="pointers-container">
+                            <div class="parallel-pointer pointer1" id="parallel-pointer1">P1</div>
+                            <div class="parallel-pointer pointer2" id="parallel-pointer2">P2</div>
+                        </div>
+                        <div class="animation-controls">
+                            <button class="btn btn-small" onclick="nextParallelDemoStep()">Следующий шаг</button>
+                            <button class="btn btn-small" onclick="resetParallelDemo()">С начала</button>
+                        </div>
+                    </div>
+                    <div class="visual-text">Указатели движутся независимо по своим массивам!</div>
+                </div>
+
+                <div class="explanation-text">
+                    <h4>Основные шаблоны:</h4>
+                    <ol class="steps-list">
+                        <li><strong>Два массива:</strong> Каждый указатель в своем массиве</li>
+                        <li><strong>Раздвижное окно:</strong> left и right в одном массиве</li>
+                        <li><strong>Быстро и медленно:</strong> Один указатель движется быстрее</li>
+                        <li><strong>Читать/писать:</strong> Один читает, другой пишет</li>
+                    </ol>
+
+                    <div class="real-example">
+                        <div class="example-card">
+                            <div class="example-icon">🚗</div>
+                            <div class="example-text">
+                                <strong>Пример из жизни:</strong><br />
+                                Представь двух друзей в разных рядах супермаркета. 
+                                Они движутся к кассе с разной скоростью, но в одном направлении!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>👨‍💻 Классические задачи Параллельные указатели</h2>
+            </div>
+
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">📚</div>
+                        <h3>Merge Sorted Arrays</h3>
+                    </div>
+                    <div class="problem-description">
+                        Объедини два отсортированных массива в один отсортированный массив
+                    </div>
+                    <div class="problem-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">merge</span>(nums1, nums2) {</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> i = <span class="code-number">0</span>, j = <span class="code-number">0</span>;</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> result = [];</div>
+                            <div class="code-line"><span class="code-indent code-keyword">while</span> (i < nums1.length && j < nums2.length) {</div>
+                            <div class="code-line"><span class="code-indent2 code-keyword">if</span> (nums1[i] < nums2[j]) {</div>
+                            <div class="code-line"><span class="code-indent3">result.push(nums1[i++]);</span></div>
+                            <div class="code-line"><span class="code-indent2">} <span class="code-keyword">else</span> {</div>
+                            <div class="code-line"><span class="code-indent3">result.push(nums2[j++]);</span></div>
+                            <div class="code-line"><span class="code-indent2">}</div>
+                            <div class="code-line"><span class="code-indent">}</div>
+                            <div class="code-line"><span class="code-indent code-keyword">return</span> result.concat(nums1.slice(i)).concat(nums2.slice(j));</div>
+                            <div class="code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">🚪</div>
+                        <h3>Раздвижное окно Maximum</h3>
+                    </div>
+                    <div class="problem-description">
+                        Найди максимальный элемент в каждом скользящем окне фиксированного размера
+                    </div>
+                    <div class="problem-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">maxSlidingWindow</span>(nums, k) {</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> left = <span class="code-number">0</span>, right = <span class="code-number">0</span>;</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> result = [];</div>
+                            <div class="code-line"><span class="code-indent code-keyword">while</span> (right < nums.length) {</div>
+                            <div class="code-line"><span class="code-indent2 code-comment">// Расширяем окно</span></div>
+                            <div class="code-line"><span class="code-indent2">right++;</span></div>
+                            <div class="code-line"><span class="code-indent2 code-comment">// Сужаем окно когда оно достигло размера k</span></div>
+                            <div class="code-line"><span class="code-indent2 code-keyword">if</span> (right - left === k) {</div>
+                            <div class="code-line"><span class="code-indent3">result.push(Math.max(...nums.slice(left, right)));</span></div>
+                            <div class="code-line"><span class="code-indent3">left++;</span></div>
+                            <div class="code-line"><span class="code-indent2">}</div>
+                            <div class="code-line"><span class="code-indent">}</div>
+                            <div class="code-line"><span class="code-indent code-keyword">return</span> result;</div>
+                            <div class="code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-header">
+                        <div class="problem-icon">🚶‍♂️</div>
+                        <h3>Быстро и медленно Pointers</h3>
+                    </div>
+                    <div class="problem-description">
+                        Обнаружение циклов в связных списках (заяц и черепаха)
+                    </div>
+                    <div class="problem-code">
+                        <div class="simple-code">
+                            <div class="code-line"><span class="code-keyword">function</span> <span class="code-function">hasCycle</span>(head) {</div>
+                            <div class="code-line"><span class="code-indent code-keyword">let</span> slow = head, fast = head;</div>
+                            <div class="code-line"><span class="code-indent code-keyword">while</span> (fast && fast.next) {</div>
+                            <div class="code-line"><span class="code-indent2">slow = slow.next;</span></div>
+                            <div class="code-line"><span class="code-indent2">fast = fast.next.next;</span></div>
+                            <div class="code-line"><span class="code-indent2 code-keyword">if</span> (slow === fast) <span class="code-keyword">return</span> <span class="code-keyword">true</span>;</div>
+                            <div class="code-line"><span class="code-indent">}</div>
+                            <div class="code-line"><span class="code-indent code-keyword">return</span> <span class="code-keyword">false</span>;</div>
+                            <div class="code-line">}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice-game">
+            <h3>🎮 Игра: Параллельные котики!</h3>
+            <div class="game-container">
+                <div class="game-instructions">
+                    <p>Помоги котикам пройти свои пути параллельно! Выбери тип задачи.</p>
+                    <button class="btn btn-primary" onclick="startParallelGame()">
+                        Начать игру!
+                    </button>
+                </div>
+
+                <div class="parallel-game-area">
+                    <div class="arrays-container">
+                        <div class="array-track">
+                            <div class="track-label">Массив 1:</div>
+                            <div class="track-visual" id="parallel-track1">
+                                <!-- Элементы будут добавлены через JS -->
+                            </div>
+                            <div class="cat-tracker fast-cat" id="fast-cat">🐱</div>
+                        </div>
+                        <div class="array-track">
+                            <div class="track-label">Массив 2:</div>
+                            <div class="track-visual" id="parallel-track2">
+                                <!-- Элементы будут добавлены через JS -->
+                            </div>
+                            <div class="cat-tracker slow-cat" id="slow-cat">😺</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="control-group">
+                        <label>Выбери задачу:</label>
+                        <select id="parallel-problem-type" onchange="changeParallelProblemType()">
+                            <option value="merge">Merge Sorted Arrays</option>
+                            <option value="window">Раздвижное окно</option>
+                            <option value="remove">Remove Duplicates</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="btn btn-secondary" onclick="nextParallelStep()" id="parallel-next-btn">
+                            Следующий шаг
+                        </button>
+                        <button class="btn btn-secondary" onclick="parallelAutoPlay()" id="parallel-auto-btn">
+                            Автопроигрывание
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <div class="action-log" id="parallel-log"></div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Шагов выполнено:</div>
+                        <div class="stat-value" id="parallel-steps">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Указатель 1:</div>
+                        <div class="stat-value" id="pointer1-pos">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Указатель 2:</div>
+                        <div class="stat-value" id="pointer2-pos">0</div>
+                    </div>
+                </div>
+
+                <div class="game-feedback" id="parallel-feedback">
+                    Нажми "Начать игру" чтобы начать!
+                </div>
+            </div>
+        </div>
+
+        <div class="homework-section">
+            <div class="container">
+                <div class="homework-card">
+                    <h2>📚 Домашнее задание: Параллельные два указателя</h2>
+                    <p class="homework-description">
+                        Практикуй технику Параллельные два указателя на этих классических задачах!
+                    </p>
+
+                    <div class="homework-tasks">
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#88</div>
+                            </div>
+                            <h3 class="task-title">Merge Sorted Array</h3>
+                            <p class="task-description">
+                                Объедини два отсортированных массива в один отсортированный массив.
+                                Первый массив имеет достаточно места для элементов второго.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [1,2,3,0,0,0] + [2,5,6] → [1,2,2,3,5,6]
+                            </div>
+                            <a href="https://leetcode.com/problems/merge-sorted-array/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Начни с конца массивов чтобы избежать перезаписи.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty easy">Легкая</div>
+                                <div class="task-number">#283</div>
+                            </div>
+                            <h3 class="task-title">Move Zeroes</h3>
+                            <p class="task-description">
+                                Перемести все нули в конец массива, сохраняя относительный порядок ненулевых элементов.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [0,1,0,3,12] → [1,3,12,0,0]
+                            </div>
+                            <a href="https://leetcode.com/problems/move-zeroes/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй Читать/писать pointers. Читающий указатель ищет ненулевые элементы.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty medium">Средняя</div>
+                                <div class="task-number">#3</div>
+                            </div>
+                            <h3 class="task-title">Longest Substring Without Repeating Characters</h3>
+                            <p class="task-description">
+                                Найди длину самой длинной подстроки без повторяющихся символов.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> "abcabcbb" → 3 ("abc")
+                            </div>
+                            <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй Раздвижное окно с Set для отслеживания символов.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty medium">Средняя</div>
+                                <div class="task-number">#142</div>
+                            </div>
+                            <h3 class="task-title">Linked List Cycle II</h3>
+                            <p class="task-description">
+                                Обнаружи цикл в связном списке и верни узел, где цикл начинается.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> 3 → 2 → 0 → -4 → 2 (cycle) → узел со значением 2
+                            </div>
+                            <a href="https://leetcode.com/problems/linked-list-cycle-ii/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй Быстро и медленно pointers. После обнаружения цикла, сбрось один указатель в head.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-navigation">
+            <button class="btn btn-secondary" onclick="showSection('converging')">
+                ← Converging Two Pointers
+            </button>
+            <button class="btn btn-primary" onclick="showSection('practice')">
+                Следующая тема: Практика →
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="practice" class="lesson-section">
+    <div class="container">
+        <div class="lesson-hero">
+            <img class="hero-cat" src="../images/les3_3.png" alt="🐱🏆" />
+            <h1 class="lesson-title">Практика: Два указателя</h1>
+            <p class="lesson-subtitle">
+                Закрепи обе техники на реальных задачах!
+            </p>
+        </div>
+
+        <div class="intro-card">
+            <div class="intro-content">
+                <h3>🎯 Практика делает мастера!</h3>
+                <br />
+                <p>
+                    Теперь, когда ты изучил обе техники, пришло время применить их на практике. 
+                    Здесь ты найдешь задачи, которые требуют комбинации подходов и творческого мышления!
+                </p>
+
+                <div class="analogy-example">
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🎯</div>
+                        <div class="analogy-text">Схождение указателей</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">➕</div>
+                        <div class="analogy-text">Комбинация</div>
+                    </div>
+                    <div class="analogy-item">
+                        <div class="analogy-icon">🚶‍♂️</div>
+                        <div class="analogy-text">Параллельные указатели</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-section">
+            <div class="concept-header">
+                <h2>🔍 Выбор правильной техники</h2>
+            </div>
+
+            <div class="methods-comparison">
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🎯</div>
+                        <h3>Схождение указателей</h3>
+                    </div>
+                    <div class="method-description">
+                        <strong>Используй когда:</strong><br>
+                        • Нужно найти пару элементов<br>
+                        • Массив отсортирован<br>
+                        • Работаешь с противоположными концами<br>
+                        • Проверяешь палиндромы
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">🚶‍♂️</div>
+                        <h3>Параллельные указатели</h3>
+                    </div>
+                    <div class="method-description">
+                        <strong>Используй когда:</strong><br>
+                        • Работаешь с двумя массивами<br>
+                        • Нужно раздвижное окно<br>
+                        • Один указатель движется быстрее<br>
+                        • Фильтруешь или преобразуешь массив
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-header">
+                        <div class="method-icon">💡</div>
+                        <h3>Советы по выбору</h3>
+                    </div>
+                    <div class="method-description">
+                        • Если массив отсортирован - думай о схождении указателей<br>
+                        • Если нужно сравнивать два массива - параллельные указатели<br>
+                        • Для подмассивов - раздвижное окно<br>
+                        • Иногда нужна комбинация обоих подходов!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<div class="practice-game">
+    <h3>🎮 Тренажер: Определи технику!</h3>
+    <div class="game-container">
+        <div class="game-instructions">
+            <button class="btn btn-primary" onclick="startPracticeGame()">
+                Начать тренировку!
+            </button>
+        </div>
+
+        <div class="practice-game-area">
+            <div class="problem-display">
+                <div class="problem-header">
+                    <div class="problem-number">Задача #<span id="problem-number">1</span></div>
+                    <div class="problem-difficulty" id="problem-difficulty">Легкая</div>
+                </div>
+                <div class="problem-statement" id="problem-statement">
+                    Выбери задачу чтобы начать!
+                </div>
+                <div class="problem-example" id="problem-example">
+                    Пример будет показан здесь
+                </div>
+            </div>
+
+            <div class="technique-choice">
+                <h4>Какая техника подходит для этой задачи?</h4>
+                <div class="choice-buttons">
+                    <button class="btn technique-btn" data-technique="converging" onclick="selectTechnique('converging')">
+                        🎯 Converging Pointers
+                    </button>
+                    <button class="btn technique-btn" data-technique="parallel" onclick="selectTechnique('parallel')">
+                        🚶‍♂️ Parallel Pointers  
+                    </button>
+                    <button class="btn technique-btn" data-technique="both" onclick="selectTechnique('both')">
+                        💡 Комбинация обеих
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice-controls">
+            <div class="control-group">
+                <button class="btn btn-secondary" onclick="previousProblem()" id="prev-btn">
+                    ← Предыдущая
+                </button>
+                <button class="btn btn-secondary" onclick="checkSolution()" id="check-btn">
+                    Проверить решение
+                </button>
+                <button class="btn btn-secondary" onclick="nextProblem()" id="next-btn">
+                    Следующая →
+                </button>
+            </div>
+            
+            <div class="control-group">
+                <button class="btn btn-primary" onclick="showHint()" id="hint-btn">
+                    💡 Подсказка
+                </button>
+                <button class="btn btn-primary" onclick="resetPractice()" id="reset-btn">
+                    🔄 Начать заново
+                </button>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <div class="action-log" id="practice-log"></div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-item">
+                <div class="stat-label">Решено задач:</div>
+                <div class="stat-value" id="solved-count">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Точность:</div>
+                <div class="stat-value" id="accuracy">0%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Текущая серия:</div>
+                <div class="stat-value" id="streak">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div class="homework-section">
+            <div class="container">
+                <div class="homework-card">
+                    <h2>📚 Финальное домашнее задание</h2>
+                    <p class="homework-description">
+                        Продемонстрируй mastery техник Two Pointers на этих сложных задачах!
+                    </p>
+
+                    <div class="homework-tasks">
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty hard">Сложная</div>
+                                <div class="task-number">#42</div>
+                            </div>
+                            <h3 class="task-title">Trapping Rain Water</h3>
+                            <p class="task-description">
+                                Вычисли сколько воды может быть захвачено между столбцами после дождя.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [0,1,0,2,1,0,1,3,2,1,2,1] → 6
+                            </div>
+                            <a href="https://leetcode.com/problems/trapping-rain-water/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй converging pointers с leftMax и rightMax.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty hard">Сложная</div>
+                                <div class="task-number">#76</div>
+                            </div>
+                            <h3 class="task-title">Minimum Window Substring</h3>
+                            <p class="task-description">
+                                Найди минимальную подстроку в S, которая содержит все символы из T.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> S = "ADOBECODEBANC", T = "ABC" → "BANC"
+                            </div>
+                            <a href="https://leetcode.com/problems/minimum-window-substring/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Sliding window с hash map для отслеживания символов.
+                            </div>
+                        </div>
+
+                        <div class="task-card">
+                            <div class="task-header">
+                                <div class="task-difficulty hard">Сложная</div>
+                                <div class="task-number">#632</div>
+                            </div>
+                            <h3 class="task-title">Smallest Range Covering Elements from K Lists</h3>
+                            <p class="task-description">
+                                Найди минимальный диапазон, который включает хотя бы по одному числу из каждого из k списков.
+                            </p>
+                            <div class="task-example">
+                                <strong>Пример:</strong> [[4,10,15,24,26],[0,9,12,20],[5,18,22,30]] → [20,24]
+                            </div>
+                            <a href="https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/" 
+                               target="_blank" 
+                               class="btn btn-task">
+                                🚀 Решить задачу
+                            </a>
+                            <div class="task-hint">
+                                <strong>Подсказка:</strong> Используй min-heap и sliding window по всем массивам.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-navigation">
+            <button class="btn btn-secondary" onclick="showSection('parallel')">
+                ← Parallel Two Pointers
+            </button>
+            <button class="btn btn-primary" onclick="location.href='../index.html'">
+                Завершить урок 🎉
+            </button>
+        </div>
+    </div>
+</section>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/lesson3/navigation.js"></script>
+    <script src="../scripts/lesson3/converging.js"></script>
+    <script src="../scripts/lesson3/parallel.js"></script>
+    <script src="../scripts/lesson3/practice.js"></script>
+</body>
+</html>

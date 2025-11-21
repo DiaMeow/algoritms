@@ -95,8 +95,11 @@ function goToLesson(lessonNumber) {
         case 2:
             window.location.href = 'lessons/lesson2.html';
             break;
+        case 3:
+            window.location.href = 'lessons/lesson3.html';
+            break;
         default:
-            console.log('Урок не найден');
+            alert('Урок в разработке! 🚧');
     }
 }
 
